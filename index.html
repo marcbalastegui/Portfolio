@@ -7,19 +7,19 @@
 <meta name="description" content="Portfolio de Marc Balastegui Martos, estudiante de ASIX en Barcelona.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <div class="top__row"><a href="#home">Marc Balastegui</a><a href="https://github.com/marcbalastegui" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="top__row"><a href="#home">Marc Balastegui</a><a href="https://github.com/marcbalastegui" target="_blank" rel="noopener"><span class="icon icon-github" aria-hidden="true"></span>GitHub</a></div>
     <nav class="tabs" aria-label="Secciones">
-      <a class="tab" href="#home">Inicio</a>
-      <a class="tab" href="#sobre">Sobre mí</a>
-      <a class="tab" href="#proyectos">Proyectos</a>
-      <a class="tab" href="#notas">Notas</a>
+      <a class="tab" href="#home"><span class="icon icon-home" aria-hidden="true"></span>Inicio</a>
+      <a class="tab" href="#sobre"><span class="icon icon-user" aria-hidden="true"></span>Sobre mí</a>
+      <a class="tab" href="#proyectos"><span class="icon icon-layers" aria-hidden="true"></span>Proyectos</a>
+      <a class="tab" href="#notas"><span class="icon icon-article" aria-hidden="true"></span>Notas</a>
     </nav>
   </div>
 </header>
@@ -120,7 +120,7 @@ const CONTACTO = {
    foto: la imagen que va a la izquierda de cada proyecto
 --------------------------------------------- */
 const PROYECTOS = [
-  { titulo:"BitRevs", year:"2026", url:"bitrevs.html", foto:"imagenes/bitrevs/portada.jpg",
+  { titulo:"BitRevs", logo:"logo-bitrevs", year:"2026", url:"bitrevs.html", foto:"imagenes/bitrevs/portada.jpg",
     desc:"Una web para puntuar música, cine y series donde cada persona decide cómo se calcula su nota. En producción en bitrevs.com.",
     tags:["JavaScript","Firebase","GitHub Actions"] },
   { titulo:"Gress", year:"2026", url:"#", foto:"imagenes/gress.jpg",
@@ -227,7 +227,7 @@ function proyecto(p){
   return `<${t} class="card proy"${hay ? ` href="${esc(p.url)}"` : ""}${fuera ? ' target="_blank" rel="noopener"' : ""}>
     <span class="thumb" aria-hidden="true">${esc(p.titulo)}<img src="${esc(p.foto)}" alt="" onerror="this.remove()"></span>
     <div>
-      <div class="fila"><h2>${esc(p.titulo)}</h2><span class="small num">${esc(p.year)}</span></div>
+      <div class="fila"><h2${p.logo ? ` class="${esc(p.logo)}"` : ""}>${esc(p.titulo)}</h2><span class="small num">${esc(p.year)}</span></div>
       <p class="small">${esc(p.desc)}</p>
       <div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
       ${hay ? '<span class="ver">Ver el proyecto</span>' : ""}

@@ -7,7 +7,7 @@
 <meta name="description" content="Una web para puntuar música, cine y series, donde cada persona decide cómo se calcula su nota.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -30,7 +30,7 @@
 <main class="wrap">
 
   <div class="hero">
-    <h1 class="logo">BitRevs</h1>
+    <h1 class="logo logo-bitrevs">BitRevs</h1>
     <div class="hero__row">
       <p class="hero__lead">Una web para puntuar música, cine y series, donde cada persona decide cómo se calcula su nota.</p>
       <a class="btn" href="https://bitrevs.com" target="_blank" rel="noopener">Abrir bitrevs.com</a>
@@ -132,7 +132,7 @@
       <div class="row"><dt>Dominio</dt><dd>bitrevs.com, con DNS en Cloudflare y HTTPS automático.</dd></div>
       <div class="row"><dt>Acceso</dt><dd>Firebase Auth, con contraseña o con enlace por correo.</dd></div>
       <div class="row"><dt>Datos</dt><dd>Firestore para las reseñas y Cloud Storage para las imágenes.</dd></div>
-      <div class="row"><dt>Permisos</dt><dd>Las reglas de seguridad deciden quién lee cada dato según la privacidad de su dueño. Están versionadas en el repositorio.</dd></div>
+      <div class="row"><dt>Permisos</dt><dd>Las reglas de seguridad deciden quién lee cada dato según la privacidad de su dueño, y también aplican los bloqueos y el límite diario de solicitudes de amistad. Están versionadas en el repositorio.</dd></div>
       <div class="row"><dt>Servidor</dt><dd>Cloud Functions solo donde hace falta: la vista previa de los enlaces y el borrado de cuentas.</dd></div>
       <div class="row"><dt>Coste</dt><dd>Pago por uso dentro de las cuotas gratuitas, con un aviso de presupuesto a 1 €.</dd></div>
     </dl>
@@ -144,16 +144,16 @@
       <div class="row"><dt>Del navegador a la nube</dt><dd>La primera versión guardaba todo en IndexedDB, atado a un solo navegador. Pasarlo a Firestore permitió entrar desde cualquier dispositivo y, más tarde, tener más de un usuario.</dd></div>
       <div class="row"><dt>Sacar las imágenes de la base de datos</dt><dd>Las portadas iban en base64 dentro de cada documento, así que leer un álbum descargaba también su imagen. Ahora el documento guarda solo la dirección.</dd></div>
       <div class="row"><dt>No alojarlo en casa</dt><dd>Tengo un homelab, pero servirlo desde allí obligaba a abrir la red de casa a internet. El público vive en Firebase y el homelab tendrá una copia para practicar con Docker y PostgreSQL.</dd></div>
-      <div class="row"><dt>No depender de Spotify</dt><dd>Su modo de desarrollo admite cinco usuarios y la ampliación es para empresas grandes. Por eso las escuchas llegan por stats.fm o por el archivo que cada uno exporta.</dd></div>
+      <div class="row"><dt>No depender de Spotify</dt><dd>El acceso personal a su API admite cinco usuarios y ampliarlo exige una empresa verificada. Por eso las escuchas llegan por stats.fm o por el archivo que cada uno exporta.</dd></div>
     </dl>
   </section>
 
   <section id="ahora">
-    <h2>En producción, con cosas por arreglar.</h2>
+    <h2>En producción, con tres cosas por resolver antes de abrirla del todo.</h2>
     <dl class="rows">
-      <div class="row"><dt>Buscador</dt><dd>Al añadir un álbum solo mira en tus guardados y recientes de Spotify. Tiene que buscar en todo el catálogo.</dd></div>
-      <div class="row"><dt>Compartir en imagen</dt><dd>Generar una imagen del Wrapped o de tu top 5.</dd></div>
-      <div class="row"><dt>Uniformidad</dt><dd>Avisos y títulos que todavía cambian de una página a otra.</dd></div>
+      <div class="row"><dt>Catálogo de música</dt><dd>Buscar un álbum y traer sus canciones depende todavía de Spotify. Sin él se añade a mano, así que hace falta otra fuente sin inicio de sesión.</dd></div>
+      <div class="row"><dt>Carga parcial</dt><dd>Cada página lee la colección entera. Una caché en memoria lo alivia, pero no escala a bibliotecas grandes.</dd></div>
+      <div class="row"><dt>Clave de TMDB</dt><dd>Ahora cada persona pone la suya. Tiene que pasar al servidor.</dd></div>
     </dl>
   </section>
 
