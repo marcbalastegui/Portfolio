@@ -44,7 +44,7 @@
       <div class="accesos" id="proys-home"></div>
     </section>
     <section>
-      <div class="fila"><h2>Notas</h2><a class="mas" href="#notas">Ver todas</a></div>
+      <div class="fila"><h2>Notas</h2><a class="mas" id="ver-notas" href="#notas">Ver todas</a></div>
       <div class="notas" id="notas-home"></div>
     </section>
   </div>
@@ -138,83 +138,25 @@ const PROYECTOS = [
 ];
 
 /* ---------------- NOTAS ----------------
-   Bloques del cuerpo:
-     {p:"párrafo"}
-     {h:"subtítulo"}
-     {cita:"frase destacada"}
-     {foto:"imagenes/x.jpg", pie:"texto"}
-     {duo:["imagenes/a.jpg","imagenes/b.jpg"], pie:"texto"}
------------------------------------------- */
+   La más reciente, arriba. Mientras esté vacío, la web dice "No hay notas".
+   Para publicar una, copia este ejemplo dentro de los corchetes:
+
+  {
+    slug:"nombre-corto",            // sale en la dirección: #notas/nombre-corto
+    titulo:"", subtitulo:"",
+    fecha:"23 dic 26", tipo:"Cine", lectura:"3 min",
+    portada:"imagenes/x.jpg",       // opcional
+    cuerpo:[
+      {p:"párrafo"},
+      {h:"subtítulo"},
+      {cita:"frase destacada"},
+      {foto:"imagenes/x.jpg", pie:"texto"},
+      {duo:["imagenes/a.jpg","imagenes/b.jpg"], pie:"texto"}
+    ],
+    cierre:""                       // opcional
+  },
+---------------------------------------- */
 const NOTAS = [
-  {
-    slug:"venganza-coreana",
-    titulo:"El cine coreano de venganza no va sobre la venganza",
-    subtitulo:"Llevo meses viendo thrillers y creo que los estaba leyendo mal.",
-    fecha:"12 AGO 26",
-    tipo:"Cine",
-    lectura:"6 min",
-    portada:"imagenes/venganza.jpg",
-    cuerpo:[
-      {foto:"imagenes/venganza-hero.jpg", pie:"Las fotos anchas se salen del texto y respiran mejor."},
-      {p:"Llevo meses viendo thrillers coreanos y creo que los estaba leyendo mal. Los tenía guardados como películas de venganza, y no lo son. Son películas sobre lo que le pasa a alguien cuando decide dedicar su vida entera a una sola cosa."},
-      {p:"En I Saw the Devil el protagonista gana. Ese es el detalle que casi nadie subraya. Consigue exactamente lo que quería, con creces, y la película se encarga de que veas el precio en su cara durante los últimos veinte minutos. No hay lección final. Solo alguien que ya no tiene a dónde volver."},
-      {cita:"Te sientan al lado y te dejan mirar."},
-      {h:"La ausencia de moraleja"},
-      {p:"El cine occidental normalmente te avisa: no lo hagas, te destruirá. Aquí no hay aviso. La cámara se queda quieta y tú decides qué hacer con lo que has visto, que es una responsabilidad rara de repartir en una sala de cine."},
-      {duo:["imagenes/plano-1.jpg","imagenes/plano-2.jpg"], pie:"Dos planos que hacen exactamente lo mismo con quince años de diferencia."},
-      {p:"Hay una cosa técnica que me llama la atención y es cuánto duran los planos. En cuanto empieza a incomodar, la mayoría de directores cortan. Aquí aguantan tres segundos más. Esos tres segundos son toda la película."},
-      {p:"Puede que dentro de un año piense que esto es una teoría que me inventé para ordenar películas que no tienen nada que ver entre ellas. De momento me sirve."}
-    ],
-    cierre:"Escrito de una sentada un martes por la noche. Si me recomiendas algo del estilo, lo veo."
-  },
-  {
-    slug:"scorpions",
-    titulo:"Scorpions tiene mejores baladas que himnos",
-    subtitulo:"Y las dos canciones que todo el mundo conoce son las menos interesantes.",
-    fecha:"3 AGO 26",
-    tipo:"Música",
-    lectura:"3 min",
-    portada:"imagenes/scorpions.jpg",
-    cuerpo:[
-      {p:"Todo el mundo conoce dos canciones suyas y las dos son las menos interesantes de su catálogo. La banda tiene una faceta melódica de los ochenta que es donde de verdad se les ve la mano."},
-      {p:"Es una cuestión de contención. Cuando van a por el estadio suenan como cualquier otra banda que va a por el estadio. Cuando bajan el volumen aparecen unas melodías vocales rarísimas que no vienen de ningún sitio obvio."},
-      {foto:"imagenes/vinilo.jpg", pie:"El disco por el que empezaría, si tuviera que elegir uno."},
-      {p:"No tengo argumentos técnicos para esto. Es simplemente lo que me pasa al escucharlas, y ya está."}
-    ],
-    cierre:"Diez minutos de escritura y ninguna comprobación. Puro gusto personal."
-  },
-  {
-    slug:"modding",
-    titulo:"Aprendí más de sistemas modeando Minecraft que en todo primero",
-    subtitulo:"Leía trazas de error años antes de saber que eso tenía nombre.",
-    fecha:"21 JUL 26",
-    tipo:"Sistemas",
-    lectura:"4 min",
-    portada:"imagenes/modding.jpg",
-    cuerpo:[
-      {p:"Antes de saber qué era un registro de errores, ya me había pasado tardes leyendo trazas de Java para averiguar qué mod rompía el arranque. No sabía que eso tenía nombre. Solo quería que el juego abriera."},
-      {h:"Tres cosas que se me quedaron"},
-      {p:"Que los conflictos casi siempre son de versiones. Que hay que cambiar una variable cada vez o no te enteras de nada. Y que el error de verdad suele estar veinte líneas por encima del que te asusta."},
-      {foto:"imagenes/carpeta-mods.jpg", pie:"La carpeta de mods de 2019. Un desastre bien documentado."},
-      {p:"No lo pongo en el currículum porque queda raro. Pero es literalmente donde empecé."}
-    ],
-    cierre:"Escrito después de reinstalar un servidor por tercera vez en una semana."
-  },
-  {
-    slug:"calendario-papel",
-    titulo:"Sigo usando un calendario de papel y no pienso dejarlo",
-    subtitulo:"Tengo el móvil lleno de apps y acabo apuntándolo todo a mano.",
-    fecha:"9 JUL 26",
-    tipo:"Manías",
-    lectura:"2 min",
-    portada:"imagenes/calendario.jpg",
-    cuerpo:[
-      {p:"Tengo calendario en el móvil, recordatorios y hasta un bot que me avisa. Y aun así lo que de verdad me organiza es una hoja con cuadrados que veo entera de un vistazo."},
-      {p:"Creo que es por el esfuerzo. Escribir algo a mano cuesta lo suficiente como para pensar si merece la pena apuntarlo. En el móvil apunto todo y por eso no me creo nada de lo que apunto."},
-      {p:"No es una teoría de productividad. Es solo lo que me funciona a mí."}
-    ],
-    cierre:"Escrito en el metro, que es donde me salen las ideas tontas."
-  }
 ];
 
 /* ---------------- render ---------------- */
@@ -245,7 +187,7 @@ function acceso(p){
 }
 function tarjeta(n){
   return `<a class="card nota" href="#notas/${esc(n.slug)}">
-    <img src="${esc(n.portada)}" alt="" onerror="this.remove()">
+    ${n.portada ? `<img src="${esc(n.portada)}" alt="" onerror="this.remove()">` : ""}
     <span class="label">${esc(n.tipo)}</span>
     <h3>${esc(n.titulo)}</h3>
     <p class="small">${esc(n.subtitulo)}</p>
@@ -254,8 +196,10 @@ function tarjeta(n){
 }
 $("#proys").innerHTML = PROYECTOS.map(proyecto).join("");
 $("#proys-home").innerHTML = PROYECTOS.slice(0,3).map(acceso).join("");
-$("#lista-notas").innerHTML = NOTAS.map(tarjeta).join("");
-$("#notas-home").innerHTML = NOTAS.slice(0,4).map(tarjeta).join("");
+const VACIO = '<p class="vacio">No hay notas</p>';
+$("#lista-notas").innerHTML = NOTAS.map(tarjeta).join("") || VACIO;
+$("#notas-home").innerHTML = NOTAS.slice(0,4).map(tarjeta).join("") || VACIO;
+if(!NOTAS.length) $("#ver-notas").remove();
 
 const enlace = (t,url,txt) => url ? `<div class="row"><dt>${t}</dt><dd><a href="${esc(url)}">${esc(txt)}</a></dd></div>` : "";
 $("#ficha").insertAdjacentHTML("beforeend",
