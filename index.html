@@ -41,7 +41,7 @@
     </div>
     <section>
       <div class="fila"><h2>Proyectos</h2><a class="mas" href="#proyectos">Ver todos</a></div>
-      <div class="proys" id="proys-home"></div>
+      <div class="accesos" id="proys-home"></div>
     </section>
     <section>
       <div class="fila"><h2>Notas</h2><a class="mas" href="#notas">Ver todas</a></div>
@@ -224,7 +224,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function proyecto(p){
   const hay = p.url && p.url !== "#", fuera = hay && p.url.startsWith("http");
   const t = hay ? "a" : "div";
-  return `<${t} class="card proy"${hay ? ` href="${esc(p.url)}"` : ""}${fuera ? ' target="_blank" rel="noopener"' : ""}>
+  return `<${t} class="card proy" id="p-${slug(p.titulo)}"${hay ? ` href="${esc(p.url)}"` : ""}${fuera ? ' target="_blank" rel="noopener"' : ""}>
     <span class="thumb" aria-hidden="true">${esc(p.titulo)}<img src="${esc(p.foto)}" alt="" onerror="this.remove()"></span>
     <div>
       <div class="fila"><h2${p.logo ? ` class="${esc(p.logo)}"` : ""}>${esc(p.titulo)}</h2><span class="small num">${esc(p.year)}</span></div>
@@ -233,6 +233,15 @@ function proyecto(p){
       ${hay ? '<span class="ver">Ver el proyecto</span>' : ""}
     </div>
   </${t}>`;
+}
+/* Acceso directo del inicio: va a la página del proyecto o, si aún no tiene, a su ficha en Proyectos */
+const slug = t => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-");
+function acceso(p){
+  const hay = p.url && p.url !== "#", fuera = hay && p.url.startsWith("http");
+  return `<a class="card acceso" href="${esc(hay ? p.url : "#proyectos/"+slug(p.titulo))}"${fuera ? ' target="_blank" rel="noopener"' : ""}>
+    <span class="icon icon-flecha" aria-hidden="true"></span>
+    <h3${p.logo ? ` class="${esc(p.logo)}"` : ""}>${esc(p.titulo)}</h3>
+  </a>`;
 }
 function tarjeta(n){
   return `<a class="card nota" href="#notas/${esc(n.slug)}">
@@ -244,7 +253,7 @@ function tarjeta(n){
   </a>`;
 }
 $("#proys").innerHTML = PROYECTOS.map(proyecto).join("");
-$("#proys-home").innerHTML = PROYECTOS.slice(0,3).map(proyecto).join("");
+$("#proys-home").innerHTML = PROYECTOS.slice(0,3).map(acceso).join("");
 $("#lista-notas").innerHTML = NOTAS.map(tarjeta).join("");
 $("#notas-home").innerHTML = NOTAS.slice(0,4).map(tarjeta).join("");
 
@@ -285,9 +294,27 @@ function rutear(){
     $("#nota-cierre").textContent = n.cierre || "";
     return mostrar("nota");
   }
+  if(h.startsWith("proyectos/")){
+    mostrar("proyectos");
+    const f = document.getElementById("p-"+h.slice(10));
+    if(f) f.scrollIntoView({block:"center",behavior:"instant"});
+    return;
+  }
   mostrar(["home","sobre","proyectos","notas"].includes(h) ? h : "home");
 }
 addEventListener("hashchange", rutear);
+
+/* Borde que se ilumina según la distancia al ratón (solo con ratón) */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const fila = $("#proys-home");
+  fila.addEventListener("pointermove", e=>{
+    for(const c of fila.children){
+      const b = c.getBoundingClientRect();
+      c.style.setProperty("--mx", e.clientX-b.left+"px");
+      c.style.setProperty("--my", e.clientY-b.top+"px");
+    }
+  });
+}
 $("#year").textContent = new Date().getFullYear();
 rutear();
 </script>
