@@ -70,7 +70,6 @@
   <div class="view" id="view-proyectos">
     <div class="head">
       <h1 class="titulo">Proyectos</h1>
-      <p class="text">Ordenados por lo reciente que sea el último cambio, no por lo bien que quedan en un currículum.</p>
     </div>
     <div class="proys" id="proys"></div>
   </div>
@@ -96,7 +95,7 @@
     </article>
   </div>
 
-  <footer class="foot small"><span>Hecho a mano, sin plantilla.</span><span>© <span id="year"></span> Marc Balastegui</span></footer>
+  <footer class="foot small"><span>Barcelona</span><span>© <span id="year"></span> Marc Balastegui</span></footer>
 </main>
 
 <script>
@@ -122,18 +121,21 @@ const PROYECTOS = [
   { titulo:"BitRevs", logo:"logo-bitrevs", year:"2026", url:"bitrevs.html", foto:"imagenes/bitrevs/portada.jpg",
     desc:"Una web para expresar tu amor al arte y ver cómo los demás lo hacen.",
     tags:["JavaScript","Firebase","GitHub Actions"] },
+  { titulo:"Sistema Marc", year:"2026", url:"#", foto:"imagenes/sistema-marc.jpg",
+    desc:"Una empresa entera simulada en el PC de casa, con su firewall, sus redes separadas y su Active Directory. Encima irán apps reales y un sistema operativo \"falso\" desde el que se abren.",
+    tags:["Proxmox","OPNsense","Active Directory"] },
+  { titulo:"Busy Business", year:"2026", url:"#", foto:"imagenes/busy-business.jpg",
+    desc:"Un mod de Minecraft para montar tu propia empresa. Los clientes son los aldeanos, y las aldeas tienen banco, ayuntamiento y vida propia. En desarrollo.",
+    tags:["Java","NeoForge","Minecraft"] },
   { titulo:"Gress", year:"2026", url:"#", foto:"imagenes/gress.jpg",
-    desc:"Un asistente que me avisa por Telegram de lo que tengo pendiente antes de que se me olvide. Corre solo en un servidor pequeño.",
-    tags:["Python","Telegram","Servidor propio"] },
-  { titulo:"Homelab con Proxmox", year:"2026", url:"#", foto:"imagenes/homelab.jpg",
-    desc:"El PC de casa convertido en servidor. Máquinas virtuales, contenedores y un sitio donde romper cosas sin consecuencias.",
-    tags:["Proxmox","Virtualización","Linux"] },
+    desc:"Un asistente personal que no espera a que le preguntes: avisa por su cuenta por Telegram. Corre las 24 horas en un servidor Linux.",
+    tags:["Python","Telegram","Rocky Linux"] },
+  { titulo:"The Blue Head", year:"2026", url:"#", foto:"imagenes/the-blue-head.jpg",
+    desc:"Un canal de vídeos cortos animados, en inglés, que explican el mundo. Los genera AnimaMed, un motor propio en Python.",
+    tags:["Python","Animación","YouTube"] },
   { titulo:"InnovateTech", year:"2025", url:"#", foto:"imagenes/innovatech.jpg",
     desc:"Base de datos desplegada en un servidor real: 18 tablas, roles, disparadores, copias automáticas y avisos de seguridad.",
-    tags:["AWS EC2","MySQL 8","Bash"] },
-  { titulo:"Medular", year:"2025", url:"#", foto:"imagenes/medular.jpg",
-    desc:"Canal de vídeos cortos. Lo empecé por gusto y ha acabado siendo un curso acelerado de qué se comparte y qué no.",
-    tags:["Vídeo corto","Edición"] }
+    tags:["AWS EC2","MySQL 8","Bash"] }
 ];
 
 /* ---------------- NOTAS ----------------

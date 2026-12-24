@@ -1,0 +1,14 @@
+/* El perfil de BitRevs dentro del portfolio: sin su menú, sin guardar y con el lienzo a todo el ancho */
+header{position:sticky;top:0;z-index:95;display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 16px;box-shadow:none}
+.demo-perfiles,.demo-acciones{display:flex;gap:8px}
+header button{height:44px;padding:0 16px;border:1px solid transparent;border-radius:12px;background:none;color:var(--text-main);font:700 .9rem Inter,sans-serif;white-space:nowrap;cursor:pointer}
+header button:hover{border-color:currentColor}
+header button[aria-pressed="true"]{background:var(--text-main);color:var(--bg-primary)}
+header button:focus-visible{outline:2px solid var(--text-main);outline-offset:2px}
+#demo-aviso{flex:1;min-width:0;text-align:center;font-size:.85rem;font-weight:600}
+main{max-width:none;padding:16px}
+main.cv-on .cv-bar,.pf-editor-actions,#edit-actions{display:none}
+.pf-editor details:has(#pf-tab-title),#btn-pf-reset{display:none}
+.cv-link{pointer-events:none}
+html{scrollbar-width:thin}
+@media (max-width:860px){header{padding:0 10px;gap:6px}header button{padding:0 11px;font-size:.82rem}#demo-reset,#demo-aviso:empty{display:none}}
