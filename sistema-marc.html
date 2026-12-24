@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Marc · Marc Balastegui</title>
+<meta name="description" content="Una empresa entera simulada en el PC de casa, para aprender cómo funcionan las de verdad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2512a">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top__row"><a href="index.html#home">Marc Balastegui</a><a href="https://github.com/marcbalastegui" target="_blank" rel="noopener"><span class="icon icon-github" aria-hidden="true"></span>GitHub</a></div>
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab" href="index.html#home"><span class="icon icon-home" aria-hidden="true"></span>Inicio</a>
+      <a class="tab" href="index.html#sobre"><span class="icon icon-user" aria-hidden="true"></span>Sobre mí</a>
+      <a class="tab" href="index.html#proyectos" aria-current="page"><span class="icon icon-layers" aria-hidden="true"></span>Proyectos</a>
+      <a class="tab" href="index.html#notas"><span class="icon icon-article" aria-hidden="true"></span>Notas</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero hero--anim">
+    <div>
+      <h1 class="logo logo--dos">Sistema Marc</h1>
+      <p class="hero__lead">Una empresa entera simulada en el PC de casa, para aprender cómo funcionan las de verdad.</p>
+      <div class="hero__btns">
+        <a class="btn" href="https://github.com/marcbalastegui/Project" target="_blank" rel="noopener">Ver la documentación<span class="icon icon-flecha" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="red" id="red" data-fin="">
+      <svg viewBox="0 0 640 510" role="img" aria-label="Mapa de la red: internet, la red de casa, el firewall OPNsense y las tres redes de la empresa: gestión, servidores y clientes">
+        <path class="cable" d="M165 75H475V155H320V340M110 440V340H530V440M320 340V440"/>
+        <g data-zona="internet"><rect x="40" y="35" width="250" height="80" rx="14"/><text x="165.0" y="82.0">Internet</text></g><g data-zona="casa"><rect x="350" y="35" width="250" height="80" rx="14"/><text x="475.0" y="69.0">Red de casa</text><text class="sub" x="475.0" y="95.0">router y Proxmox</text></g><g class="fw"><rect x="205" y="210" width="230" height="80" rx="14"/><text x="320" y="244">OPNsense</text><text class="sub" x="320" y="270">firewall</text></g><g data-zona="gestion"><rect x="15" y="390" width="190" height="100" rx="14"/><text x="110.0" y="434.0">Gestión</text><text class="sub" x="110.0" y="460.0">del firewall</text></g><g data-zona="servidores"><rect x="225" y="390" width="190" height="100" rx="14"/><text x="320.0" y="434.0">Servidores</text><text class="sub" x="320.0" y="460.0">dc01</text></g><g data-zona="clientes"><rect x="435" y="390" width="190" height="100" rx="14"/><text x="530.0" y="434.0">Clientes</text><text class="sub" x="530.0" y="460.0">equipos</text></g>
+        <g class="red-bola"><circle r="13"/><path class="red-x" d="M-6 -6L6 6M6 -6L-6 6"/></g>
+      </svg>
+      <p class="red-texto"></p>
+      <div class="red-controles">
+        <div role="group" aria-label="Quién sale"><span class="small">Sale de</span><button type="button" class="pill" data-origen="clientes">Clientes</button><button type="button" class="pill" data-origen="servidores">Servidores</button></div>
+        <div role="group" aria-label="A dónde va"><span class="small">Va a</span><button type="button" class="pill" data-destino="servidores">Servidores</button><button type="button" class="pill" data-destino="internet">Internet</button><button type="button" class="pill" data-destino="gestion">Gestión</button><button type="button" class="pill" data-destino="casa">Casa</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subtabs" role="tablist" aria-label="Apartados del proyecto">
+    <button type="button" class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true">Sobre el proyecto</button>
+    <button type="button" class="tab" role="tab" id="tab-cambios" aria-controls="panel-cambios" aria-selected="false" data-ruta="proximos">Próximos cambios</button>
+  </div>
+
+  <div role="tabpanel" id="panel-info" aria-labelledby="tab-info">
+  <section>
+    <p class="text">Sistema Marc es un “internet” que no existe: empresas inventadas, con sus dominios, sus empleados y sus apps, montadas sobre servidores y redes de verdad.</p>
+    <p class="text">Las apps no van a ser fachadas. Cada una tendrá por dentro lo mismo que tendría en una empresa real, porque el objetivo es aprender cómo se construyen.</p>
+  </section>
+
+  <section>
+    <h2>Se construye por capas, de abajo arriba</h2>
+    <ol class="capas"><li class="card capas__hoy"><span class="label">En marcha</span><h3>Infraestructura</h3><p class="small">El edificio: servidores, redes separadas, firewall y las cuentas de los empleados.</p></li><li class="card"><span class="label">Por hacer</span><h3>Datos</h3><p class="small">Donde guardan la información todas las apps: bases de datos, archivos y colas.</p></li><li class="card"><span class="label">Por hacer</span><h3>Apps</h3><p class="small">El motor de cada app, el inicio de sesión único y la publicación automática.</p></li><li class="card"><span class="label">Por hacer</span><h3>Lo que se ve</h3><p class="small">La web de cada app y el sistema operativo “falso” desde el que se abren.</p></li></ol>
+  </section>
+
+  <section>
+    <h2>Con qué está montado</h2>
+    <ul class="tecno">
+      <li class="card"><img src="imagenes/logos/proxmox.svg" alt="" width="28" height="28"><div><h3>Proxmox</h3><p class="small">Convierte el PC en un servidor que hace funcionar varias máquinas virtuales a la vez.</p></div></li>
+      <li class="card"><img src="imagenes/logos/opnsense.svg" alt="" width="28" height="28"><div><h3>OPNsense</h3><p class="small">El firewall y router. Todo lo que entra, sale o cambia de red pasa por él.</p></div></li>
+      <li class="card"><img src="imagenes/logos/directorio.svg" alt="" width="28" height="28"><div><h3>Active Directory</h3><p class="small">Las cuentas, los grupos y los departamentos de la empresa, en un Windows Server sin escritorio.</p></div></li>
+      <li class="card"><img src="imagenes/logos/docker.svg" alt="" width="28" height="28"><div><h3>Docker</h3><p class="small">Lo que hará funcionar las bases de datos y las apps. Llega con la segunda capa.</p></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Lo que se rompió por el camino</h2>
+    <ul class="averias">
+      <li><h3>Proxmox me echaba cada cinco minutos</h3><p class="small">El PC también arranca con Windows, y Windows adelantaba el reloj una hora. Para Proxmox, mi sesión ya había caducado.</p></li>
+      <li><h3>Dos redes con la misma dirección</h3><p class="small">OPNsense venía con el mismo rango que la red de casa, así que un equipo no podía saber a cuál de las dos ir. Cambié la del laboratorio.</p></li>
+      <li><h3>El firewall desconfiaba de su propio router</h3><p class="small">OPNsense bloquea por defecto las redes privadas en su salida a internet, y la suya es la de casa. Hubo que decirle que ahí era normal.</p></li>
+      <li><h3>El servidor se quedó sin internet</h3><p class="small">El firewall estaba apagado. Desde entonces, lo primero es comprobar que la máquina está encendida.</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="lema"><span>Una app no está terminada</span> hasta que sé explicar por qué existe cada pieza.</p>
+  </section>
+  </div>
+
+  <div role="tabpanel" id="panel-cambios" aria-labelledby="tab-cambios" hidden>
+    <div class="planes">
+      <div class="plan"><h2>Lo próximo</h2><p class="small">Para cerrar la parte de Active Directory.</p>
+        <ul><li class="card"><h3>Un ordenador de empleado</h3><p class="small">Una máquina con Windows 11 unida a la empresa, como la de cualquier oficina.</p></li><li class="card"><h3>La primera directiva</h3><p class="small">Aplicar una misma configuración a todos los equipos desde el servidor.</p></li><li class="card"><h3>Ponerlo todo por escrito</h3><p class="small">Documentar en GitHub las cuatro primeras fases.</p></li></ul></div>
+      <div class="plan"><h2>Después</h2><p class="small">Para que aguante como una empresa.</p>
+        <ul><li class="card"><h3>Copias de seguridad</h3><p class="small">Automáticas, y comprobando que se pueden recuperar.</p></li><li class="card"><h3>Monitorización</h3><p class="small">Saber que algo falla antes de que se queje nadie.</p></li><li class="card"><h3>Entrar desde fuera</h3><p class="small">Una VPN para llegar al laboratorio sin abrirlo a internet.</p></li><li class="card"><h3>Datos y apps</h3><p class="small">Las capas segunda y tercera, con Docker.</p></li></ul></div>
+      <div class="plan"><h2>Más adelante</h2><p class="small">Cuando la base sea sólida.</p>
+        <ul><li class="card"><h3>Las primeras empresas</h3><p class="small">San Truni, una cadena de supermercados, y SafeCaja, un banco, con una pasarela de pagos entre los dos.</p></li><li class="card"><h3>El sistema operativo “falso”</h3><p class="small">El escritorio desde el que se abre todo.</p></li><li class="card"><h3>IA dentro de casa</h3><p class="small">Un modelo propio que escriba noticias y haga de proveedor.</p></li></ul></div>
+    </div>
+    <p class="small plan-fecha">Actualizado el 25 de diciembre de 2026.</p>
+  </div>
+
+  <footer class="foot small"><a href="index.html#proyectos">Volver a proyectos</a><span>© <span id="year"></span> Marc Balastegui</span></footer>
+</main>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="proyecto.js?v=2512a"></script>
+<script src="red.js?v=2512a"></script>
+</body>
+</html>

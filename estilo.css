@@ -314,6 +314,36 @@ section > h2{margin-bottom:16px}
 .plan h2{font-size:1.35rem;margin-bottom:4px}
 .plan ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
 .plan-fecha{margin-top:28px}
+/* Sistema Marc: mapa de red, capas y averías */
+.logo--dos{font-size:clamp(4rem,11vw,7.5rem);max-width:6ch}
+.red{border:1px solid var(--border-color);border-radius:var(--radius-card);padding:20px}
+.red svg{display:block;width:100%;height:auto}
+.red rect{fill:var(--bg-card);stroke:var(--border-color);stroke-width:2.5;transition:stroke .25s}
+.red text{text-anchor:middle;font:800 23px var(--sans);fill:var(--text-main)}
+.red .sub{font-size:19px;font-weight:600;fill:var(--text-muted)}
+.red .es rect{stroke:var(--text-main)}
+.red .fw rect{fill:var(--text-main);stroke:var(--text-main)}
+.red .fw text{fill:#fff}.red .fw .sub{fill:#c9c9d0}
+.cable{fill:none;stroke:var(--border-color);stroke-width:4}
+.red-bola circle{fill:var(--accent);stroke:var(--bg-card);stroke-width:4;transition:r .2s}
+.red-x{fill:none;stroke:var(--on-accent);stroke-width:4;stroke-linecap:round;opacity:0}
+[data-fin="corta"] .red-bola circle{r:20px}
+[data-fin="corta"] .red-x{opacity:1}
+.red-texto{min-height:3em;margin:14px 0 12px;font-size:1rem;line-height:1.45;text-wrap:balance}
+.red-controles{display:grid;gap:8px}
+.red-controles > div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.red-controles .small{width:54px}
+.red-controles .pill{padding:6px 12px}
+.red-controles .pill:disabled{opacity:.4;cursor:default}
+.capas{list-style:none;display:flex;flex-direction:column-reverse;gap:8px;margin-top:28px;max-width:760px}
+.capas .card{display:grid;grid-template-columns:104px 130px minmax(0,1fr);gap:4px 20px;align-items:baseline}
+.capas h3{margin:0}
+.capas__hoy{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg-card))}
+.capas__hoy .label{color:var(--accent-strong)}
+.averias{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.averias h3{margin-bottom:6px;font-size:1.1rem}
+.averias .small{font-size:.95rem;line-height:1.55;max-width:52ch}
+@media (max-width:640px){.capas .card,.averias{grid-template-columns:minmax(0,1fr)}.red{padding:14px}.red text{font-size:26px}.red .sub{font-size:22px}.red-controles .small{width:100%}}
 @media (max-width:860px){.hero--anim,.planes{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:430px){
   .fn{padding:22px 20px 16px}.fn-pie{padding:0 20px 18px;min-height:64px}
