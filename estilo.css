@@ -190,7 +190,7 @@ section > h2{margin-bottom:16px}
   .notas{grid-template-columns:1fr}
   .accesos{gap:12px}
   .nota:not(:has(img)){aspect-ratio:auto}
-  .thumb:not(:has(img)){display:none}
+  .thumb:not(:has(img)):not(.thumb--anim){display:none}
   section{padding-top:56px}
 }
 @media (max-width:600px){
@@ -356,3 +356,19 @@ section > h2{margin-bottom:16px}
   .fn-barras{gap:3px}.fn-botones button{padding:0 3px;font-size:.78rem}
 }
 @media (prefers-reduced-motion:reduce){.funciones *,.funciones *::before{animation:none!important;transition:none!important}}
+
+/* Portada animada de BitRevs en la lista: muro de portadas */
+.thumb--anim{padding:0}
+.muro{position:absolute;inset:-22%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;transform:rotate(-9deg)}
+.muro__col{display:flex;flex-direction:column;align-self:start;animation:muro 26s linear infinite}
+.muro__col:nth-child(even){animation-direction:reverse;animation-duration:32s}
+.muro i{flex:none;position:relative;display:block;margin-bottom:10px;border-radius:8px;--f:#dcdce3;--t:var(--text-main);background-color:var(--f)}
+.muro .n{--f:var(--text-main);--t:#fff}
+.muro .a{--f:var(--accent)}
+.muro .d{aspect-ratio:1;background-image:radial-gradient(circle,var(--f) 0 6%,var(--t) 7% 23%,transparent 24%)}
+.muro .p{aspect-ratio:2/3;background-image:linear-gradient(var(--t),var(--t)),linear-gradient(var(--t),var(--t));background-size:62% 5%,38% 5%;background-position:22% 80%,16% 90%;background-repeat:no-repeat}
+.muro .s{aspect-ratio:4/3;background-image:conic-gradient(from 60deg at 34% 50%,var(--t) 0 60deg,transparent 60deg);background-size:34% 46%;background-position:center;background-repeat:no-repeat}
+.muro b{position:absolute;right:6px;bottom:6px;min-width:30px;padding:5px 6px;border-radius:var(--radius-badge);background:var(--bg-card);color:var(--text-main);font:900 .78rem/1 var(--sans);letter-spacing:0;animation:muro-nota 5s var(--r) both infinite}
+@keyframes muro{to{transform:translateY(-50%)}}
+@keyframes muro-nota{0%,8%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.12)}19%,82%{opacity:1;transform:none}90%,100%{opacity:0;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){.muro__col,.muro b{animation:none}}
