@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2412c">
+<link rel="stylesheet" href="estilo.css?v=2412d">
 </head>
 <body>
 
@@ -38,23 +38,43 @@
     <div class="funciones" id="funciones" role="group" aria-label="Qué se puede hacer en BitRevs">
       <div class="fn-pantalla" aria-hidden="true">
         <div class="fn fn-1">
-          <div class="fn-disco"><span class="fn-portada"></span><strong class="fn-media num">0.0</strong></div>
+          <div><span class="fn-portada"></span><strong class="fn-media num">0.0</strong></div>
           <div class="fn-pistas"><p class="fn-pista"><i style="--w:72%"></i><b></b></p><p class="fn-pista"><i style="--w:48%"></i><b></b></p><p class="fn-pista"><i style="--w:86%"></i><b></b></p><p class="fn-pista"><i style="--w:60%"></i><b></b></p></div>
         </div>
-        <div class="fn fn-2">
+        <div class="fn fn-2" data-tema="disco">
+          <p class="fn-temas"><span>Un disco</span><span>Una película</span><span>Una serie</span><span>Lo que quieras</span></p>
           <p class="fn-linea"><span class="fn-titulo"></span><span class="fn-cursor"></span></p>
-          <i style="--w:100%;--d:1.5s"></i><i style="--w:94%;--d:1.8s"></i><i style="--w:98%;--d:2.1s"></i><i style="--w:56%;--d:2.4s"></i>
+          <div class="fn-cuerpo"><div><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:97%"></i><i style="--w:58%"></i></div>
+            <div class="fn-ficha"><span class="fn-img"></span><span class="fn-ficha-t"><i style="--w:64px"></i><i style="--w:40px"></i></span><b>9</b></div></div>
         </div>
-        <div class="fn fn-3">
-          <span class="fn-nombre">Tu perfil</span><span class="fn-b b1"></span><span class="fn-b b2"></span><span class="fn-b b3"></span><span class="fn-b b4"></span>
-          <svg class="fn-raton" viewBox="0 0 24 24" width="24" height="24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#1a1a1a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <div class="fn fn-3" data-paso="0">
+          <div class="fn-perfil"><span class="fn-avatar"></span><span class="fn-nombre">Tu perfil</span>
+            <span class="fn-c c1"></span><span class="fn-c c2"></span><span class="fn-c c3"></span>
+            <svg class="fn-raton" viewBox="0 0 24 24" width="24" height="24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#1a1a1a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <p class="fn-ajustes"><span>Fondo</span><span>Letra</span><span>Portadas</span></p>
         </div>
-        <div class="fn fn-4"><div class="fn-barras"><i style="--h:18%"></i><i style="--h:10%"></i><i style="--h:6%"></i><i style="--h:4%"></i><i style="--h:4%"></i><i style="--h:6%"></i><i style="--h:14%"></i><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:36%"></i><i style="--h:28%"></i><i style="--h:32%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:38%"></i><i style="--h:34%"></i><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i style="--h:86%"></i><i style="--h:100%"></i><i style="--h:82%"></i><i style="--h:48%"></i></div><p class="fn-horas num"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></p></div>
+        <div class="fn fn-4">
+          <div class="fn-datos"><p>Tu hora punta<strong class="num"><span class="fn-hora">22</span> h</strong></p><p class="fn-noche"><span class="fn-portada"></span><span>Tu disco<br>de noche</span></p></div>
+          <div class="fn-barras"><i style="--h:18%;--n:0"></i><i style="--h:10%;--n:1"></i><i style="--h:6%;--n:2"></i><i style="--h:4%;--n:3"></i><i style="--h:4%;--n:4"></i><i style="--h:6%;--n:5"></i><i style="--h:14%;--n:6"></i><i style="--h:30%;--n:7"></i><i style="--h:42%;--n:8"></i><i style="--h:36%;--n:9"></i><i style="--h:28%;--n:10"></i><i style="--h:32%;--n:11"></i><i style="--h:40%;--n:12"></i><i style="--h:46%;--n:13"></i><i style="--h:38%;--n:14"></i><i style="--h:34%;--n:15"></i><i style="--h:44%;--n:16"></i><i style="--h:58%;--n:17"></i><i style="--h:66%;--n:18"></i><i style="--h:74%;--n:19"></i><i style="--h:86%;--n:20"></i><i style="--h:95%;--n:21"></i><i style="--h:100%;--n:22"></i><i style="--h:48%;--n:23"></i></div>
+          <p class="fn-horas num"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></p>
+        </div>
+        <div class="fn fn-5">
+          <p class="fn-nov"><span class="fn-ini">L</span><span><b>Lucía</b> puntuó un álbum</span><b class="fn-nota">9</b></p>
+          <p class="fn-nov"><span class="fn-ini">A</span><span><b>Álex</b> publicó un artículo</span><span class="fn-hoja"></span></p>
+          <div class="fn-duo"><span class="fn-ini">Tú</span><span class="fn-ini">L</span><p><strong class="num"><span class="fn-afin">87</span> %</strong>de afinidad con Lucía</p></div>
+        </div>
       </div>
-      <div class="fn-botones"><button type="button" data-fn aria-pressed="true">Puntúa</button><button type="button" data-fn aria-pressed="false">Escribe</button><button type="button" data-fn aria-pressed="false">Personaliza</button><button type="button" data-fn aria-pressed="false">Descubre</button></div>
+      <p class="fn-pie">Pon nota a cada canción y la del disco sale sola.</p>
+      <div class="fn-botones"><button type="button" data-fn aria-pressed="true">Puntúa</button><button type="button" data-fn aria-pressed="false">Escribe</button><button type="button" data-fn aria-pressed="false">Personaliza</button><button type="button" data-fn aria-pressed="false">Descubre</button><button type="button" data-fn aria-pressed="false">Comparte</button></div>
     </div>
   </div>
 
+  <div class="subtabs" role="tablist" aria-label="Apartados del proyecto">
+    <button type="button" class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true">Sobre el proyecto</button>
+    <button type="button" class="tab" role="tab" id="tab-cambios" aria-controls="panel-cambios" aria-selected="false" data-ruta="proximos">Próximos cambios</button>
+  </div>
+
+  <div role="tabpanel" id="panel-info" aria-labelledby="tab-info">
   <section>
     <p class="text">Quería un sitio donde poder tener centralizados todos mis gustos sobre música, cine, series... Y que los demás lo pudieran hacer también.</p>
     <p class="text">Al principio nació como una página para poner notas a álbumes musicales. Luego fue escalando: puse conectividad con Spotify, luego añadimos películas, series, hosting propio, estadísticas... Y el propósito cambió: lo que en realidad quería era un solo sitio para unir todo lo que te gusta, un espacio para ti, donde no hubiera límites en la personalización.</p>
@@ -71,7 +91,7 @@
   <section>
     <h2>Porque cada uno tiene su manera de escuchar, sentir y ver.</h2>
     <p class="text">Este es el editor de perfiles de BitRevs, no una captura. Pruébalo: arrastra las portadas, gíralas, cambia el fondo o empieza de cero. Nada de lo que hagas se guarda.</p>
-    <iframe class="editor" src="bitrevs-demo/index.html?v=2412c" title="Editor de perfiles de BitRevs, para probarlo" loading="lazy"></iframe>
+    <iframe class="editor" src="bitrevs-demo/index.html?v=2412d" title="Editor de perfiles de BitRevs, para probarlo" loading="lazy"></iframe>
     <p class="small">@carlos.met es un perfil ficticio.</p>
   </section>
 
@@ -112,10 +132,25 @@
     <p class="text">Lo considero un trabajo en equipo. La IA hace la mayor parte del trabajo duro, y las ideas las pongo yo: la creatividad sale de mí, el cómo quiero hacerlo sale de mí. Es como si yo fuera un guionista y la IA, un actor.</p>
   </section>
 
+  </div>
+
+  <div role="tabpanel" id="panel-cambios" aria-labelledby="tab-cambios" hidden>
+    <div class="planes">
+      <div class="plan"><h2>Lo próximo</h2><p class="small">Lo siguiente en lo que voy a trabajar.</p>
+        <ul><li class="card"><h3>Más puntos de partida para el perfil</h3><p class="small">Ahora hay tres: Cuaderno, Órbita y En blanco.</p></li><li class="card"><h3>Mover varias piezas a la vez</h3><p class="small">Seleccionar varios elementos del lienzo y colocarlos juntos.</p></li><li class="card"><h3>Copiar el estilo de un amigo</h3><p class="small">Si te gusta cómo tiene el perfil, partir del suyo.</p></li><li class="card"><h3>Un sistema de diseño propio</h3><p class="small">Los mismos colores, botones y tarjetas en toda la web.</p></li></ul></div>
+      <div class="plan"><h2>Antes de abrirla a todos</h2><p class="small">Lo que falta para que entre cualquiera.</p>
+        <ul><li class="card"><h3>Buscar álbumes sin conectar Spotify</h3><p class="small">Su acceso personal solo admite cinco usuarios.</p></li><li class="card"><h3>Importar películas sin claves</h3><p class="small">Que nadie tenga que crearse una clave de TMDB.</p></li><li class="card"><h3>Páginas más ligeras</h3><p class="small">Cargar solo lo que se ve, y no la colección entera.</p></li></ul></div>
+      <div class="plan"><h2>Ideas</h2><p class="small">Me gustan, pero aún no hay fecha.</p>
+        <ul><li class="card"><h3>Preguntarle a tu BitRevs</h3><p class="small">Con IA: “¿qué álbum ha cambiado más de nota?”.</p></li><li class="card"><h3>Estilos para compartir</h3><p class="small">Tus colores y tu forma de puntuar, para que otro los pueda usar.</p></li></ul></div>
+    </div>
+    <p class="small plan-fecha">Actualizado el 24 de diciembre de 2026.</p>
+  </div>
+
   <footer class="foot small"><a href="index.html#proyectos">Volver a proyectos</a><span>© <span id="year"></span> Marc Balastegui</span></footer>
 </main>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="funciones.js?v=2412c"></script>
+<script src="proyecto.js?v=2412d"></script>
+<script src="funciones.js?v=2412d"></script>
 </body>
 </html>
