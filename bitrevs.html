@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2412c">
 </head>
 <body>
 
@@ -26,14 +26,32 @@
 
 <main class="wrap">
 
-  <div class="hero">
-    <h1 class="logo logo-bitrevs">BitRevs</h1>
-    <div class="hero__row">
+  <div class="hero hero--anim">
+    <div>
+      <h1 class="logo logo-bitrevs">BitRevs</h1>
       <p class="hero__lead">Una web para expresar tu amor al arte y ver cómo los demás lo hacen.</p>
       <div class="hero__btns">
-        <a class="btn" href="https://bitrevs.com" target="_blank" rel="noopener">Abrir bitrevs.com</a>
+        <a class="btn" href="https://bitrevs.com" target="_blank" rel="noopener">Abrir bitrevs.com<span class="icon icon-flecha" aria-hidden="true"></span></a>
         <a class="btn btn--ghost" href="https://github.com/marcbalastegui/bit-revs" target="_blank" rel="noopener"><span class="icon icon-github" aria-hidden="true"></span>Ver el código</a>
       </div>
+    </div>
+    <div class="funciones" id="funciones" role="group" aria-label="Qué se puede hacer en BitRevs">
+      <div class="fn-pantalla" aria-hidden="true">
+        <div class="fn fn-1">
+          <div class="fn-disco"><span class="fn-portada"></span><strong class="fn-media num">0.0</strong></div>
+          <div class="fn-pistas"><p class="fn-pista"><i style="--w:72%"></i><b></b></p><p class="fn-pista"><i style="--w:48%"></i><b></b></p><p class="fn-pista"><i style="--w:86%"></i><b></b></p><p class="fn-pista"><i style="--w:60%"></i><b></b></p></div>
+        </div>
+        <div class="fn fn-2">
+          <p class="fn-linea"><span class="fn-titulo"></span><span class="fn-cursor"></span></p>
+          <i style="--w:100%;--d:1.5s"></i><i style="--w:94%;--d:1.8s"></i><i style="--w:98%;--d:2.1s"></i><i style="--w:56%;--d:2.4s"></i>
+        </div>
+        <div class="fn fn-3">
+          <span class="fn-nombre">Tu perfil</span><span class="fn-b b1"></span><span class="fn-b b2"></span><span class="fn-b b3"></span><span class="fn-b b4"></span>
+          <svg class="fn-raton" viewBox="0 0 24 24" width="24" height="24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#1a1a1a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="fn fn-4"><div class="fn-barras"><i style="--h:18%"></i><i style="--h:10%"></i><i style="--h:6%"></i><i style="--h:4%"></i><i style="--h:4%"></i><i style="--h:6%"></i><i style="--h:14%"></i><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:36%"></i><i style="--h:28%"></i><i style="--h:32%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:38%"></i><i style="--h:34%"></i><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i style="--h:86%"></i><i style="--h:100%"></i><i style="--h:82%"></i><i style="--h:48%"></i></div><p class="fn-horas num"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></p></div>
+      </div>
+      <div class="fn-botones"><button type="button" data-fn aria-pressed="true">Puntúa</button><button type="button" data-fn aria-pressed="false">Escribe</button><button type="button" data-fn aria-pressed="false">Personaliza</button><button type="button" data-fn aria-pressed="false">Descubre</button></div>
     </div>
   </div>
 
@@ -47,13 +65,13 @@
     <p class="text">Las ideas estaban, el diseño también, la estructura y el código también. Gracias al gran soporte de la IA he podido hacer mucho más de lo que podía por mi cuenta: página de inicio de sesión, personalización completa del perfil, funciones sociales...</p>
     <p class="text">Pero faltaba eso, el propósito. Ya existe Letterboxd para puntuar películas. A partir de ahí nacieron alternativas para la música, como Musicboard. Entonces, ¿qué es lo que aportaría BitRevs?</p>
     <p class="text">Fue la pregunta que más me costó responder, pero al final lo conseguí: <strong>BitRevs es una página donde vuelcas todo lo que sientes por el arte, tanto si puntúas canciones como si hablas de ellas escribiendo artículos. No hay normas, ni límites, ni una estructura de cómo tienes que usar la aplicación.</strong></p>
-    <blockquote class="lema" lang="en">“BitRevs has no personality, you personalize BitRevs”</blockquote>
+    <p class="lema" lang="en"><span>BitRevs has no personality,</span> you personalize BitRevs.</p>
   </section>
 
   <section>
     <h2>Porque cada uno tiene su manera de escuchar, sentir y ver.</h2>
     <p class="text">Este es el editor de perfiles de BitRevs, no una captura. Pruébalo: arrastra las portadas, gíralas, cambia el fondo o empieza de cero. Nada de lo que hagas se guarda.</p>
-    <iframe class="editor" src="bitrevs-demo/index.html" title="Editor de perfiles de BitRevs, para probarlo" loading="lazy"></iframe>
+    <iframe class="editor" src="bitrevs-demo/index.html?v=2412c" title="Editor de perfiles de BitRevs, para probarlo" loading="lazy"></iframe>
     <p class="small">@carlos.met es un perfil ficticio.</p>
   </section>
 
@@ -98,5 +116,6 @@
 </main>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="funciones.js?v=2412c"></script>
 </body>
 </html>
