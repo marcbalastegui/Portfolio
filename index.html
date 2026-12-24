@@ -57,12 +57,12 @@
       <p class="text">Me apasiona la informática y todo lo que tenga que ver con ella. Construir cosas funcionales desde cero, explotar mi creatividad.</p>
       <p class="text">La IA es uno de mis campos favoritos. Es una herramienta con la que he aprendido muchísimo. Con ella he podido construir cosas que antes nunca imaginaba poder hacer: un asistente personal, una página web para hablar sobre arte y cultura, y hasta un mod de Minecraft.</p>
     </div>
-    <dl class="rows" id="ficha">
-      <div class="row"><dt>Dónde</dt><dd>L'Hospitalet de Llobregat, Barcelona</dd></div>
-      <div class="row"><dt>Estudios</dt><dd>CFGS ASIX, segundo curso</dd></div>
-      <div class="row"><dt>Ahora</dt><dd>Prácticas de Service Desk</dd></div>
-      <div class="row"><dt>Toco</dt><dd>Linux, Windows Server, MySQL, Python, redes Cisco, AWS, Proxmox</dd></div>
-      <div class="row"><dt>Idiomas</dt><dd>Catalán, castellano, inglés B2</dd></div>
+    <dl class="ficha" id="ficha">
+      <div title="Dónde"><dt><span class="icon icon-lugar" aria-hidden="true"></span><span class="oculto">Dónde</span></dt><dd>L'Hospitalet de Llobregat, Barcelona</dd></div>
+      <div title="Estudios"><dt><span class="icon icon-birrete" aria-hidden="true"></span><span class="oculto">Estudios</span></dt><dd>CFGS ASIX, segundo curso</dd></div>
+      <div title="Ahora"><dt><span class="icon icon-maletin" aria-hidden="true"></span><span class="oculto">Ahora</span></dt><dd>Prácticas de Service Desk</dd></div>
+      <div title="Toco"><dt><span class="icon icon-terminal" aria-hidden="true"></span><span class="oculto">Toco</span></dt><dd>Linux, Windows Server, MySQL, Python, redes Cisco, AWS, Proxmox</dd></div>
+      <div title="Idiomas"><dt><span class="icon icon-globe" aria-hidden="true"></span><span class="oculto">Idiomas</span></dt><dd>Catalán, castellano, inglés B2</dd></div>
     </dl>
   </div>
 
@@ -200,11 +200,11 @@ $("#lista-notas").innerHTML = NOTAS.map(tarjeta).join("") || VACIO;
 $("#notas-home").innerHTML = NOTAS.slice(0,4).map(tarjeta).join("") || VACIO;
 if(!NOTAS.length) $("#ver-notas").remove();
 
-const enlace = (t,url,txt) => url ? `<div class="row"><dt>${t}</dt><dd><a href="${esc(url)}">${esc(txt)}</a></dd></div>` : "";
+const enlace = (t,icono,url,txt) => url ? `<div title="${t}"><dt><span class="icon icon-${icono}" aria-hidden="true"></span><span class="oculto">${t}</span></dt><dd><a href="${esc(url)}">${esc(txt)}</a></dd></div>` : "";
 $("#ficha").insertAdjacentHTML("beforeend",
-  enlace("Email", CONTACTO.email && "mailto:"+CONTACTO.email, CONTACTO.email) +
-  enlace("GitHub", CONTACTO.github, CONTACTO.github.replace("https://","")) +
-  enlace("LinkedIn", CONTACTO.linkedin, CONTACTO.linkedin.replace("https://www.","")));
+  enlace("Email", "correo", CONTACTO.email && "mailto:"+CONTACTO.email, CONTACTO.email) +
+  enlace("GitHub", "github", CONTACTO.github, CONTACTO.github.replace("https://","")) +
+  enlace("LinkedIn", "user", CONTACTO.linkedin, CONTACTO.linkedin.replace("https://www.","")));
 
 /* Si falta la foto, se quita la figura entera con su pie */
 const img = src => `<img src="${esc(src)}" alt="" onerror="this.closest('figure').remove()">`;
