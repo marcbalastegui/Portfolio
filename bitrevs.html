@@ -42,16 +42,26 @@
   <section>
     <h2>Vayamos ahora a la parte técnica: cómo he construido BitRevs</h2>
     <ul class="tecno">
-      <li class="card"><img src="imagenes/logos/html5.svg" width="28" height="28" alt=""><div><h3>HTML</h3><p class="small">La estructura de cada página. Son archivos independientes, sin frameworks.</p></div></li>
-      <li class="card"><img src="imagenes/logos/css3.svg" width="28" height="28" alt=""><div><h3>CSS</h3><p class="small">Todo el diseño: tema claro y oscuro, paletas de color y versión para móvil.</p></div></li>
-      <li class="card"><img src="imagenes/logos/javascript.svg" width="28" height="28" alt=""><div><h3>JavaScript</h3><p class="small">La lógica de la web, escrita sin librerías de interfaz ni compilación.</p></div></li>
-      <li class="card"><img src="imagenes/logos/firebase.svg" width="28" height="28" alt=""><div><h3>Firebase</h3><p class="small">Las cuentas (Auth), los datos (Firestore), las imágenes (Cloud Storage), el alojamiento (Hosting) y las funciones de servidor (Cloud Functions).</p></div></li>
-      <li class="card"><img src="imagenes/logos/githubactions.svg" width="28" height="28" alt=""><div><h3>GitHub Actions</h3><p class="small">Publica la web sola cada vez que subo un cambio.</p></div></li>
-      <li class="card"><img src="imagenes/logos/cloudflare.svg" width="28" height="28" alt=""><div><h3>Cloudflare</h3><p class="small">Gestiona el DNS del dominio bitrevs.com.</p></div></li>
-      <li class="card"><img src="imagenes/logos/spotify.svg" width="28" height="28" alt=""><div><h3>Spotify</h3><p class="small">Su API permite buscar un álbum y traer la portada y las canciones. También se puede importar el historial de escuchas.</p></div></li>
-      <li class="card"><img src="imagenes/logos/statsfm.svg" width="28" height="28" alt=""><div><h3>stats.fm</h3><p class="small">Cuántas veces escuchas cada canción, a qué hora y qué día.</p></div></li>
-      <li class="card"><img src="imagenes/logos/letterboxd.svg" width="28" height="28" alt=""><div><h3>Letterboxd</h3><p class="small">Importa las películas que ya tenías apuntadas allí.</p></div></li>
-      <li class="card"><img src="imagenes/logos/themoviedatabase.svg" width="28" height="28" alt=""><div><h3>TMDB</h3><p class="small">Completa cada película importada con su póster, dirección, géneros y país.</p></div></li>
+      <li class="card"><img src="imagenes/logos/html5.svg" width="28" height="28" alt=""><div><h3>HTML</h3><p class="small">La estructura de cada página. Son archivos independientes, sin frameworks.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">Quería entender cada parte por sí sola, sin un framework que la montara por mí.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/css3.svg" width="28" height="28" alt=""><div><h3>CSS</h3><p class="small">Todo el diseño: tema claro y oscuro, paletas de color y versión para móvil.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">Por lo mismo que el HTML: entender por sí sola la parte del diseño, sin plantillas ni librerías de estilos.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/javascript.svg" width="28" height="28" alt=""><div><h3>JavaScript</h3><p class="small">La lógica de la web, escrita sin librerías de interfaz ni compilación.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">Para entender también la lógica por sí sola, sin nada por medio.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/firebase.svg" width="28" height="28" alt=""><div><h3>Firebase</h3><p class="small">Las cuentas (Auth), los datos (Firestore), las imágenes (Cloud Storage), el alojamiento (Hosting) y las funciones de servidor (Cloud Functions).</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">Reúne en un mismo sitio todo lo que la web necesita y funciona siempre, desde cualquier lugar. Alojarla en casa habría significado abrir mi red a internet.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/githubactions.svg" width="28" height="28" alt=""><div><h3>GitHub Actions</h3><p class="small">Publica la web sola cada vez que subo un cambio.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">Así no publico a mano. Además, marca cada versión para que el navegador no enseñe archivos antiguos.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/cloudflare.svg" width="28" height="28" alt=""><div><h3>Cloudflare</h3><p class="small">Gestiona el DNS del dominio bitrevs.com.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">Es la más compatible y conocida, y la que mejores opciones de precio tenía.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/spotify.svg" width="28" height="28" alt=""><div><h3>Spotify</h3><p class="small">Su API permite buscar un álbum y traer la portada y las canciones. También se puede importar el historial de escuchas.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">Sin él hay que escribir a mano el título, la portada y cada canción de un álbum.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/statsfm.svg" width="28" height="28" alt=""><div><h3>stats.fm</h3><p class="small">Cuántas veces escuchas cada canción, a qué hora y qué día.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">El acceso personal a la API de Spotify solo admite cinco usuarios. Con stats.fm, cualquiera puede traer sus escuchas.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/letterboxd.svg" width="28" height="28" alt=""><div><h3>Letterboxd</h3><p class="small">Importa las películas que ya tenías apuntadas allí.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">No tiene una API pública, pero deja descargar tus datos. BitRevs lee ese archivo.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/themoviedatabase.svg" width="28" height="28" alt=""><div><h3>TMDB</h3><p class="small">Completa cada película importada con su póster, dirección, géneros y país.</p>
+        <details class="porque"><summary>¿Por qué?</summary><p class="small">El archivo de Letterboxd no trae el póster, la dirección ni el país. TMDB rellena lo que falta.</p></details></div></li>
     </ul>
   </section>
 
