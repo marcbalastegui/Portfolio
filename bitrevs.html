@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BitRevs · Marc Balastegui</title>
-<meta name="description" content="Una web para puntuar música, cine y series, donde cada persona decide cómo se calcula su nota.">
+<meta name="description" content="Una web para expresar tu amor al arte y ver cómo los demás lo hacen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
@@ -14,15 +14,12 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="top__row"><a href="index.html">Marc Balastegui</a><a href="index.html#proyectos">Volver a proyectos</a></div>
+    <div class="top__row"><a href="index.html#home">Marc Balastegui</a><a href="https://github.com/marcbalastegui" target="_blank" rel="noopener"><span class="icon icon-github" aria-hidden="true"></span>GitHub</a></div>
     <nav class="tabs" aria-label="Secciones">
-      <a class="tab" href="#nota">La nota</a>
-      <a class="tab" href="#ajustes">Ajustes</a>
-      <a class="tab" href="#dentro">Qué hay dentro</a>
-      <a class="tab" href="#amigos">Amigos</a>
-      <a class="tab" href="#infra">Infraestructura</a>
-      <a class="tab" href="#decisiones">Decisiones</a>
-      <a class="tab" href="#ahora">Ahora</a>
+      <a class="tab" href="index.html#home"><span class="icon icon-home" aria-hidden="true"></span>Inicio</a>
+      <a class="tab" href="index.html#sobre"><span class="icon icon-user" aria-hidden="true"></span>Sobre mí</a>
+      <a class="tab" href="index.html#proyectos" aria-current="page"><span class="icon icon-layers" aria-hidden="true"></span>Proyectos</a>
+      <a class="tab" href="index.html#notas"><span class="icon icon-article" aria-hidden="true"></span>Notas</a>
     </nav>
   </div>
 </header>
@@ -32,183 +29,35 @@
   <div class="hero">
     <h1 class="logo logo-bitrevs">BitRevs</h1>
     <div class="hero__row">
-      <p class="hero__lead">Una web para puntuar música, cine y series, donde cada persona decide cómo se calcula su nota.</p>
+      <p class="hero__lead">Una web para expresar tu amor al arte y ver cómo los demás lo hacen.</p>
       <a class="btn" href="https://bitrevs.com" target="_blank" rel="noopener">Abrir bitrevs.com</a>
     </div>
-    <figure class="shot">
-      <img src="imagenes/bitrevs/portada.jpg" width="1156" height="696" alt="Página Música de BitRevs: rejilla de álbumes con portada, nota, géneros y escuchas">
-      <figcaption class="small num">Mi BitRevs a 22/12/2026: 109 álbumes, 93 películas y 1.479 canciones puntuadas.</figcaption>
-    </figure>
   </div>
 
-  <section id="nota">
-    <h2>Puntuar un disco entero con un solo número es mentir un poco.</h2>
-    <p class="text">En BitRevs se puntúa cada canción y la nota del disco sale de ahí. Un álbum con tres joyas y ocho rellenos deja de parecerse a uno que es bueno de principio a fin.</p>
-    <p class="text">Pero no todo el mundo haría la misma cuenta. Prueba con este disco inventado:</p>
-
-    <div class="card card--featured demo">
-      <div>
-        <span class="label">Canciones</span>
-        <div id="tracks" class="num"></div>
-      </div>
-      <div class="demo__side">
-        <div>
-          <span class="label">Nota del disco</span>
-          <div class="demo__note num" id="result" aria-live="polite">7,7</div>
-        </div>
-        <div>
-          <span class="label">Cómo se calcula</span>
-          <div class="pills" id="methods">
-            <button class="pill" type="button" data-m="mean" aria-pressed="true">Media</button>
-            <button class="pill" type="button" data-m="median" aria-pressed="false">Mediana</button>
-            <button class="pill" type="button" data-m="trimmed" aria-pressed="false">Media sin la peor</button>
-          </div>
-        </div>
-        <div>
-          <span class="label">Factor propio</span>
-          <button class="pill" type="button" id="factor" aria-pressed="false">Concepto: 9,5 (pesa un 20 %)</button>
-        </div>
-        <p class="small" id="why"></p>
-      </div>
-    </div>
-
-    <figure class="shot">
-      <img src="imagenes/bitrevs/album.jpg" width="1156" height="696" loading="lazy" alt="Página del álbum MOTOMAMI con su nota y la de cada canción">
-      <figcaption class="small">Un caso real: MOTOMAMI se queda en 6,9 con LA FAMA en un 8,4 y BULERÍAS en un 5,3: cuentan todas. Al lado de cada nota, las veces que la he escuchado. Si cambio de opinión, el historial guarda la nota anterior.</figcaption>
-    </figure>
+  <section>
+    <p class="text">Quería un sitio donde poder tener centralizados todos mis gustos sobre música, cine, series... Y que los demás lo pudieran hacer también.</p>
+    <p class="text">Al principio nació como una página para poner notas a álbumes musicales. Luego fue escalando: puse conectividad con Spotify, luego añadimos películas, series, hosting propio, estadísticas... Y el propósito cambió: lo que en realidad quería era un solo sitio para unir todo lo que te gusta, un espacio para ti, donde no hubiera límites en la personalización, porque cada uno tiene su manera de escuchar, sentir y ver.</p>
   </section>
 
-  <section id="ajustes">
-    <h2>“BitRevs has no personality, you personalize BitRevs.”</h2>
-    <p class="text">Es el lema y también la regla para programarlo: antes de dejar algo fijo en el código, hay que preguntarse si debería ser un ajuste. Lo nuevo entra apagado o neutro y, si se puede, con vista previa.</p>
-    <figure class="shot">
-      <img src="imagenes/bitrevs/ajustes.jpg" width="1156" height="696" loading="lazy" alt="Ajustes de tarjetas: casillas para elegir qué se ve y una vista previa al lado">
-      <figcaption class="small">Ajustes de las tarjetas. Se puede quitar hasta la nota.</figcaption>
-    </figure>
-    <dl class="rows">
-      <div class="row"><dt>Rankings</dt><dd>Qué desempata dos notas iguales, si cuentan singles y EPs, y cuántas canciones necesita un artista para aparecer.</dd></div>
-      <div class="row"><dt>Aspecto</dt><dd>Tema claro, oscuro o automático, cinco paletas para el color de las notas y vista normal o mini.</dd></div>
-      <div class="row"><dt>Inicio</dt><dd>Cada sección se ordena y se oculta por separado.</dd></div>
-    </dl>
-  </section>
-
-  <section id="dentro">
-    <h2>Cada nota se aprovecha en toda la web.</h2>
-    <p class="text">Puntuar una canción mueve la nota del álbum, la ficha del artista, el género y los rankings.</p>
-    <div class="grid">
-      <div class="card"><h3>Wrapped</h3><p class="small">Por año, mes y tipo. Compara lo que puntúas con lo que de verdad escuchas y a qué horas.</p></div>
-      <div class="card"><h3>Top</h3><p class="small">Las 100 mejores y las 100 peores canciones, más rankings de películas, series y artistas.</p></div>
-      <div class="card"><h3>Artículos</h3><p class="small">Un diario con editor por bloques: texto, imágenes, vídeos y tarjetas que enseñan tu nota actual.</p></div>
-      <div class="card"><h3>Colecciones y listas</h3><p class="small">Mezclan discos, películas, series y artistas. Una lista marcada como Top desempata a favor de lo que contiene.</p></div>
-      <div class="card"><h3>Explorar</h3><p class="small">Páginas por artista, género, director y país, y comparador de álbumes y de artistas.</p></div>
-      <div class="card"><h3>Importar</h3><p class="small">Escuchas desde stats.fm o el historial de Spotify. Películas desde Letterboxd, completadas con TMDB.</p></div>
-    </div>
-    <figure class="shot">
-      <img src="imagenes/bitrevs/wrapped.jpg" width="1156" height="696" loading="lazy" alt="Wrapped con filtros por tipo y año y tarjetas de resumen">
-      <figcaption class="small">Wrapped de siempre: 202 reseñas y mayo de 2026 como mes más activo.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="imagenes/bitrevs/top.jpg" width="1156" height="696" loading="lazy" alt="Top 100 de canciones con Ivy, de Frank Ocean, en el primer puesto">
-      <figcaption class="small">Con tantos dieces, el desempate importa: primero la estrella de favorita, luego las listas Top y al final el criterio que elijas.</figcaption>
-    </figure>
-  </section>
-
-  <section id="amigos">
-    <h2>Entrar en el BitRevs de un amigo es verlo con sus reglas.</h2>
-    <p class="text">Se pinta con <b>su paleta y su forma de puntuar</b>, en solo lectura. Por defecto lo ven solo tus amigos; también se puede abrir a cualquiera con cuenta o cerrar del todo.</p>
-    <div class="grid grid--2">
-      <div class="card"><h3>Comparar</h3><p class="small">Afinidad, en qué coincidís, en qué chocáis y qué le encanta que tú aún no has puntuado.</p></div>
-      <div class="card"><h3>Novedades</h3><p class="small">Lo último que han puntuado o publicado. Si alguien cambia una nota, la entrada sube en vez de repetirse.</p></div>
-      <div class="card"><h3>Compartir</h3><p class="small">Un enlace con vista previa de portada, nota y reseña, que se puede desactivar.</p></div>
-      <div class="card"><h3>Borrar la cuenta</h3><p class="small">Se elimina todo, y antes ofrece exportar los datos.</p></div>
-    </div>
-  </section>
-
-  <section id="infra">
-    <h2>Un push a main y está publicado.</h2>
-    <p class="text">El frontend es HTML, CSS y JavaScript sin framework ni compilación. Detrás hay servicios gestionados de Firebase.</p>
-    <dl class="rows">
-      <div class="row"><dt>Publicación</dt><dd>GitHub Actions despliega en Firebase Hosting con cada push y sella la versión del commit en los archivos, para que nadie cargue una copia vieja. Cada pull request tiene su vista previa.</dd></div>
-      <div class="row"><dt>Dominio</dt><dd>bitrevs.com, con DNS en Cloudflare y HTTPS automático.</dd></div>
-      <div class="row"><dt>Acceso</dt><dd>Firebase Auth, con contraseña o con enlace por correo.</dd></div>
-      <div class="row"><dt>Datos</dt><dd>Firestore para las reseñas y Cloud Storage para las imágenes.</dd></div>
-      <div class="row"><dt>Permisos</dt><dd>Las reglas de seguridad deciden quién lee cada dato según la privacidad de su dueño, y también aplican los bloqueos y el límite diario de solicitudes de amistad. Están versionadas en el repositorio.</dd></div>
-      <div class="row"><dt>Servidor</dt><dd>Cloud Functions solo donde hace falta: la vista previa de los enlaces y el borrado de cuentas.</dd></div>
-      <div class="row"><dt>Coste</dt><dd>Pago por uso dentro de las cuotas gratuitas, con un aviso de presupuesto a 1 €.</dd></div>
-    </dl>
-  </section>
-
-  <section id="decisiones">
-    <h2>Cuatro decisiones y su porqué.</h2>
-    <dl class="rows">
-      <div class="row"><dt>Del navegador a la nube</dt><dd>La primera versión guardaba todo en IndexedDB, atado a un solo navegador. Pasarlo a Firestore permitió entrar desde cualquier dispositivo y, más tarde, tener más de un usuario.</dd></div>
-      <div class="row"><dt>Sacar las imágenes de la base de datos</dt><dd>Las portadas iban en base64 dentro de cada documento, así que leer un álbum descargaba también su imagen. Ahora el documento guarda solo la dirección.</dd></div>
-      <div class="row"><dt>No alojarlo en casa</dt><dd>Tengo un homelab, pero servirlo desde allí obligaba a abrir la red de casa a internet. El público vive en Firebase y el homelab tendrá una copia para practicar con Docker y PostgreSQL.</dd></div>
-      <div class="row"><dt>No depender de Spotify</dt><dd>El acceso personal a su API admite cinco usuarios y ampliarlo exige una empresa verificada. Por eso las escuchas llegan por stats.fm o por el archivo que cada uno exporta.</dd></div>
-    </dl>
-  </section>
-
-  <section id="ahora">
-    <h2>En producción, con tres cosas por resolver antes de abrirla del todo.</h2>
-    <dl class="rows">
-      <div class="row"><dt>Catálogo de música</dt><dd>Buscar un álbum y traer sus canciones depende todavía de Spotify. Sin él se añade a mano, así que hace falta otra fuente sin inicio de sesión.</dd></div>
-      <div class="row"><dt>Carga parcial</dt><dd>Cada página lee la colección entera. Una caché en memoria lo alivia, pero no escala a bibliotecas grandes.</dd></div>
-      <div class="row"><dt>Clave de TMDB</dt><dd>Ahora cada persona pone la suya. Tiene que pasar al servidor.</dd></div>
-    </dl>
+  <section>
+    <h2>Vayamos ahora a la parte técnica: cómo he construido BitRevs</h2>
+    <ul class="tecno">
+      <li class="card"><img src="imagenes/logos/html5.svg" width="28" height="28" alt=""><div><h3>HTML</h3><p class="small">La estructura de cada página. Son archivos independientes, sin frameworks.</p></div></li>
+      <li class="card"><img src="imagenes/logos/css3.svg" width="28" height="28" alt=""><div><h3>CSS</h3><p class="small">Todo el diseño: tema claro y oscuro, paletas de color y versión para móvil.</p></div></li>
+      <li class="card"><img src="imagenes/logos/javascript.svg" width="28" height="28" alt=""><div><h3>JavaScript</h3><p class="small">La lógica de la web, escrita sin librerías de interfaz ni compilación.</p></div></li>
+      <li class="card"><img src="imagenes/logos/firebase.svg" width="28" height="28" alt=""><div><h3>Firebase</h3><p class="small">Las cuentas (Auth), los datos (Firestore), las imágenes (Cloud Storage), el alojamiento (Hosting) y las funciones de servidor (Cloud Functions).</p></div></li>
+      <li class="card"><img src="imagenes/logos/githubactions.svg" width="28" height="28" alt=""><div><h3>GitHub Actions</h3><p class="small">Publica la web sola cada vez que subo un cambio.</p></div></li>
+      <li class="card"><img src="imagenes/logos/cloudflare.svg" width="28" height="28" alt=""><div><h3>Cloudflare</h3><p class="small">Gestiona el DNS del dominio bitrevs.com.</p></div></li>
+      <li class="card"><img src="imagenes/logos/spotify.svg" width="28" height="28" alt=""><div><h3>Spotify</h3><p class="small">Su API permite buscar un álbum y traer la portada y las canciones. También se puede importar el historial de escuchas.</p></div></li>
+      <li class="card"><img src="imagenes/logos/statsfm.svg" width="28" height="28" alt=""><div><h3>stats.fm</h3><p class="small">Cuántas veces escuchas cada canción, a qué hora y qué día.</p></div></li>
+      <li class="card"><img src="imagenes/logos/letterboxd.svg" width="28" height="28" alt=""><div><h3>Letterboxd</h3><p class="small">Importa las películas que ya tenías apuntadas allí.</p></div></li>
+      <li class="card"><img src="imagenes/logos/themoviedatabase.svg" width="28" height="28" alt=""><div><h3>TMDB</h3><p class="small">Completa cada película importada con su póster, dirección, géneros y país.</p></div></li>
+    </ul>
   </section>
 
   <footer class="foot small"><a href="index.html#proyectos">Volver a proyectos</a><span>© <span id="year"></span> Marc Balastegui</span></footer>
 </main>
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* Demo: misma lógica que BitRevs (media, mediana o sin la peor + factor con peso) */
-const TRACKS = [["Primera",9.4],["Segunda",8.1],["Interludio",null],["Tercera",9.1],["La de relleno",3.2],["Cuarta",7.9],["Quinta",8.5]];
-const fmt = n => n.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1});
-const WHY = {
-  mean:"Todas las canciones cuentan igual, así que una floja arrastra al disco.",
-  median:"Se queda con el valor central. Una canción muy mala apenas lo mueve.",
-  trimmed:"Perdona un tropiezo: descarta la peor y hace la media del resto."
-};
-let method = "mean", factor = false;
-function pintar(){
-  const notas = TRACKS.map(t=>t[1]).filter(n=>n!==null).sort((a,b)=>a-b);
-  const media = a => a.reduce((s,n)=>s+n,0)/a.length;
-  const mitad = notas.length/2;
-  let r = method==="mean" ? media(notas)
-        : method==="trimmed" ? media(notas.slice(1))
-        : notas.length%2 ? notas[Math.floor(mitad)] : (notas[mitad-1]+notas[mitad])/2;
-  if(factor) r = r*.8 + 9.5*.2;
-  document.getElementById("result").textContent = fmt(r);
-  document.getElementById("why").textContent = WHY[method] + " El interludio nunca cuenta.";
-  document.getElementById("tracks").innerHTML = TRACKS.map(([t,n])=>{
-    const off = n===null || (method==="trimmed" && n===notas[0]);
-    return `<div class="track${off?" off":""}"><span>${t}</span><span>${n===null?"–":fmt(n)}</span></div>`;
-  }).join("");
-}
-document.getElementById("methods").addEventListener("click",e=>{
-  const b = e.target.closest("[data-m]"); if(!b) return;
-  method = b.dataset.m;
-  document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  pintar();
-});
-document.getElementById("factor").addEventListener("click",e=>{
-  factor = !factor; e.currentTarget.setAttribute("aria-pressed",factor); pintar();
-});
-pintar();
-
-/* Pestaña activa según la sección visible */
-const tabs = [...document.querySelectorAll(".tab")], secs = tabs.map(t=>document.querySelector(t.hash));
-let activa = null;
-function marcar(){
-  let i = -1; secs.forEach((s,k)=>{ if(s.getBoundingClientRect().top < 180) i = k; });
-  if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length-1;
-  if(i===activa) return; activa = i;
-  tabs.forEach((t,k)=> k===i ? t.setAttribute("aria-current","true") : t.removeAttribute("aria-current"));
-  if(i>=0){ const n = tabs[i].parentElement; n.scrollLeft = tabs[i].offsetLeft - n.clientWidth/2 + tabs[i].offsetWidth/2; }
-}
-addEventListener("scroll",marcar,{passive:true}); marcar();
-</script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
