@@ -419,3 +419,20 @@ section > h2{margin-bottom:16px}
 @keyframes exodo-paso{from{transform:rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.fuego path,.exodo__v,.exodo__fila{animation:none}.exodo__fila{transform:translateX(330px)}}
 @media (max-width:640px){.aldea text{font-size:25px}}
+
+/* Etiquetas con logo y actividad de GitHub */
+.tag{display:inline-flex;align-items:center;gap:7px}
+.tag img{width:14px;height:14px;object-fit:contain;opacity:.6}
+.act{display:flex;align-items:center;gap:14px;min-height:36px;margin-top:18px}
+.act > *{animation:act .4s both}
+@keyframes act{from{opacity:0}}
+.act__barras{display:flex;align-items:flex-end;gap:2px;height:30px}
+.act__barras i{width:5px;height:3px;border-radius:2px;background:var(--border-color)}
+.act__barras .si{background:var(--accent)}
+.act__txt{display:grid;gap:1px;font-size:.875rem;line-height:1.35;color:var(--text-muted);font-weight:600}
+.act__txt b{color:var(--text-main);font-weight:800}
+.act__punto{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--accent-hover);animation:latido 2s ease-out infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(255,164,92,.6)}70%,100%{box-shadow:0 0 0 7px rgba(255,164,92,0)}}
+.hero--anim .act{margin-top:24px}
+@media (prefers-reduced-motion:reduce){.act > *,.act__punto{animation:none}}
+@media (max-width:640px){.act__barras i{width:4px}.act{gap:12px}.act__txt{font-size:.8125rem}}

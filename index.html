@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2512h">
+<link rel="stylesheet" href="estilo.css?v=2512i">
 </head>
 <body>
 
@@ -98,7 +98,7 @@
   <footer class="foot small"><span>Barcelona</span><span>© <span id="year"></span> Marc Balastegui</span></footer>
 </main>
 
-<script src="contacto.js?v=2512h"></script>
+<script src="contacto.js?v=2512i"></script>
 <script>
 /* ---------------- FOTOS ----------------
    Van en la carpeta "imagenes". Si una no existe, la web se ve bien igual:
@@ -108,19 +108,24 @@
 
 /* ---------------- PROYECTOS ----------------
    foto: la imagen que va a la izquierda de cada proyecto
+   repo: su repositorio de GitHub, para enseñar la actividad en directo
    portada: en vez de foto, una animación de PORTADAS
 --------------------------------------------- */
+// Logo de cada etiqueta (imagenes/logos/)
+const LOGOS = { "JavaScript":"javascript", "Firebase":"firebase", "GitHub Actions":"githubactions", "Proxmox":"proxmox", "OPNsense":"opnsense",
+  "Active Directory":"directorio", "Java":"openjdk", "NeoForge":"neoforge", "Minecraft":"cubo", "Python":"python", "Telegram":"telegram",
+  "Rocky Linux":"rockylinux", "Animación":"animacion", "YouTube":"youtube", "AWS EC2":"amazonec2", "MySQL 8":"mysql", "Bash":"gnubash" };
 const PROYECTOS = [
-  { titulo:"BitRevs", logo:"logo-bitrevs", year:"2026", url:"bitrevs.html", portada:"muro",
+  { titulo:"BitRevs", logo:"logo-bitrevs", repo:"bit-revs", year:"2026", url:"bitrevs.html", portada:"muro",
     desc:"Una web para expresar tu amor al arte y ver cómo los demás lo hacen.",
     tags:["JavaScript","Firebase","GitHub Actions"] },
-  { titulo:"Sistema Marc", year:"2026", url:"sistema-marc.html", portada:"rack",
+  { titulo:"Sistema Marc", repo:"Project", year:"2026", url:"sistema-marc.html", portada:"rack",
     desc:"Una empresa entera simulada en el PC de casa, con su firewall, sus redes separadas y su Active Directory. Encima irán apps reales y un sistema operativo \"falso\" desde el que se abren.",
     tags:["Proxmox","OPNsense","Active Directory"] },
-  { titulo:"Busy Business", year:"2026", url:"busy-business.html", portada:"exodo",
+  { titulo:"Busy Business", repo:"busy-business", year:"2026", url:"busy-business.html", portada:"exodo",
     desc:"Un mod de Minecraft para que las aldeas estén vivas: vecinos que se necesitan, trabajan, votan y, si falta comida, se marchan. En desarrollo.",
     tags:["Java","NeoForge","Minecraft"] },
-  { titulo:"Gress", year:"2026", url:"#", foto:"imagenes/gress.jpg",
+  { titulo:"Gress", repo:"Gress", year:"2026", url:"#", foto:"imagenes/gress.jpg",
     desc:"Un asistente personal que no espera a que le preguntes: avisa por su cuenta por Telegram. Corre las 24 horas en un servidor Linux.",
     tags:["Python","Telegram","Rocky Linux"] },
   { titulo:"The Blue Head", year:"2026", url:"#", foto:"imagenes/the-blue-head.jpg",
@@ -166,7 +171,8 @@ function proyecto(p){
     <div>
       <div class="fila"><h2${p.logo ? ` class="${esc(p.logo)}"` : ""}>${esc(p.titulo)}</h2><span class="small num">${esc(p.year)}</span></div>
       <p class="small">${esc(p.desc)}</p>
-      <div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+      <div class="tags">${p.tags.map(x=>`<span class="tag">${LOGOS[x] ? `<img src="imagenes/logos/${LOGOS[x]}.svg" alt="">` : ""}${esc(x)}</span>`).join("")}</div>
+      ${p.repo ? `<div class="act" data-repo="${esc(p.repo)}"></div>` : ""}
       ${hay ? '<span class="ver">Ver el proyecto</span>' : ""}
     </div>
   </${t}>`;
@@ -273,5 +279,6 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 $("#year").textContent = new Date().getFullYear();
 rutear();
 </script>
+<script src="actividad.js?v=2512i"></script>
 </body>
 </html>
