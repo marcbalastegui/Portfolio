@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2512e">
+<link rel="stylesheet" href="estilo.css?v=2512g">
 </head>
 <body>
 
@@ -55,27 +55,34 @@
 
   <div role="tabpanel" id="panel-info" aria-labelledby="tab-info">
   <section>
-    <p class="text">Sistema Marc es un “internet” que no existe: empresas inventadas, con sus dominios, sus empleados y sus apps, montadas sobre servidores y redes de verdad.</p>
-    <p class="text">Las apps no van a ser fachadas. Cada una tendrá por dentro lo mismo que tendría en una empresa real, porque el objetivo es aprender cómo se construyen.</p>
+    <p class="text">El proyecto empezó porque descubrí la virtualización en el ciclo. Nunca antes había visto un sistema operativo dentro de un sistema operativo, y la idea de montar un sistema entero donde tú lo controlas todo me flipaba. Honestamente, la razón de por qué empecé no pasa de aquí. No tenía claro qué iba a hacer con ello, solo quería experimentar con Proxmox, que varios profesores me habían recomendado. Así que compré un disco SSD para arrancar Proxmox desde él.</p>
+    <p class="text">Luego ya empecé a tener una idea: montar el sistema que usaría una tienda, con su Active Directory, su frontend, su base de datos... Y después me fui a lo grande. Ya no solo quería saber cómo sería el sistema informático de un supermercado, sino el de todas las aplicaciones posibles. <strong>Quería entender cómo funcionan por detrás y montarlas yo mismo.</strong></p>
+  </section>
+
+  <section>
+    <h2>Lo más difícil, sin duda, fue empezar</h2>
+    <p class="text">Nada más comprar el disco ya tenía problemas: Windows no lo detectaba, así que no podía usarlo. Después de innumerables pruebas, la causa fue, como suele ser, la más tonta: el cable SATA no funcionaba bien. Tuve que comprar otro.</p>
+    <p class="text">Otra de las dificultades más grandes ha sido no dejar el sistema estancado. Es tedioso, tengo otros proyectos en mente y cuesta estar pendiente de todo.</p>
   </section>
 
   <section>
     <h2>Se construye por capas, de abajo arriba</h2>
+    <p class="text">La meta es un “internet” que no existe: empresas inventadas, con sus dominios, sus empleados y sus apps, montadas sobre servidores y redes de verdad.</p>
     <ol class="capas"><li class="card capas__hoy"><span class="label">En marcha</span><h3>Infraestructura</h3><p class="small">El edificio: servidores, redes separadas, firewall y las cuentas de los empleados.</p></li><li class="card"><span class="label">Por hacer</span><h3>Datos</h3><p class="small">Donde guardan la información todas las apps: bases de datos, archivos y colas.</p></li><li class="card"><span class="label">Por hacer</span><h3>Apps</h3><p class="small">El motor de cada app, el inicio de sesión único y la publicación automática.</p></li><li class="card"><span class="label">Por hacer</span><h3>Lo que se ve</h3><p class="small">La web de cada app y el sistema operativo “falso” desde el que se abren.</p></li></ol>
   </section>
 
   <section>
     <h2>Con qué está montado</h2>
     <ul class="tecno">
-      <li class="card"><img src="imagenes/logos/proxmox.svg" alt="" width="28" height="28"><div><h3>Proxmox</h3><p class="small">Convierte el PC en un servidor que hace funcionar varias máquinas virtuales a la vez.</p></div></li>
-      <li class="card"><img src="imagenes/logos/opnsense.svg" alt="" width="28" height="28"><div><h3>OPNsense</h3><p class="small">El firewall y router. Todo lo que entra, sale o cambia de red pasa por él.</p></div></li>
-      <li class="card"><img src="imagenes/logos/directorio.svg" alt="" width="28" height="28"><div><h3>Active Directory</h3><p class="small">Las cuentas, los grupos y los departamentos de la empresa, en un Windows Server sin escritorio.</p></div></li>
+      <li class="card"><img src="imagenes/logos/proxmox.svg" alt="" width="28" height="28"><div><h3>Proxmox</h3><p class="small">Convierte el PC en un servidor que hace funcionar varias máquinas virtuales a la vez.</p><details class="porque"><summary>¿Por qué?</summary><p class="small">Me lo recomendaron mis profesores para empezar en serio.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/opnsense.svg" alt="" width="28" height="28"><div><h3>OPNsense</h3><p class="small">El firewall y router. Todo lo que entra, sale o cambia de red pasa por él.</p><details class="porque"><summary>¿Por qué?</summary><p class="small">Es gratuito, de código abierto, y tiene mucha documentación y comunidad para cuando te atascas.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/directorio.svg" alt="" width="28" height="28"><div><h3>Active Directory</h3><p class="small">Las cuentas, los grupos y los departamentos de la empresa, en un Windows Server sin escritorio.</p><details class="porque"><summary>¿Por qué?</summary><p class="small">Es lo que usan la mayoría de empresas para gestionar sus cuentas y equipos, y quería aprender lo que me voy a encontrar trabajando.</p></details></div></li>
       <li class="card"><img src="imagenes/logos/docker.svg" alt="" width="28" height="28"><div><h3>Docker</h3><p class="small">Lo que hará funcionar las bases de datos y las apps. Llega con la segunda capa.</p></div></li>
     </ul>
   </section>
 
   <section>
-    <h2>Lo que se rompió por el camino</h2>
+    <h2>Y lo que se rompió después</h2>
     <ul class="averias">
       <li><h3>Proxmox me echaba cada cinco minutos</h3><p class="small">El PC también arranca con Windows, y Windows adelantaba el reloj una hora. Para Proxmox, mi sesión ya había caducado.</p></li>
       <li><h3>Dos redes con la misma dirección</h3><p class="small">OPNsense venía con el mismo rango que la red de casa, así que un equipo no podía saber a cuál de las dos ir. Cambié la del laboratorio.</p></li>
@@ -104,9 +111,9 @@
   <footer class="foot small"><a href="index.html#proyectos">Volver a proyectos</a><span>© <span id="year"></span> Marc Balastegui</span></footer>
 </main>
 
-<script src="contacto.js?v=2512e"></script>
+<script src="contacto.js?v=2512g"></script>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="proyecto.js?v=2512e"></script>
-<script src="red.js?v=2512e"></script>
+<script src="proyecto.js?v=2512g"></script>
+<script src="red.js?v=2512g"></script>
 </body>
 </html>
