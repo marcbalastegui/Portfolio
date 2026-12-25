@@ -436,3 +436,31 @@ section > h2{margin-bottom:16px}
 .hero--anim .act{margin-top:24px}
 @media (prefers-reduced-motion:reduce){.act > *,.act__punto{animation:none}}
 @media (max-width:640px){.act__barras i{width:4px}.act{gap:12px}.act__txt{font-size:.8125rem}}
+
+/* Gress: demostración del filtro */
+.fi-cab{display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
+.fi-cab span{min-width:34px;padding:3px 8px;border-radius:var(--radius-pill);background:var(--bg-secondary);text-align:center;font-weight:800;font-size:.875rem}
+.fi-cab--si{padding-top:16px;border-top:1px solid var(--border-color)}
+.fi-cab--si span{background:var(--accent);color:var(--on-accent)}
+.fi-entra,.fi-avisa{list-style:none;margin:12px 0 16px;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden}
+.fi-entra{height:146px}
+.fi-avisa{height:102px}
+.filtro li{flex:none;display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;line-height:1.3;animation:fi-entra .35s both}
+.filtro li img{width:16px;height:16px;flex:none}
+.fi-entra li{height:32px;padding:0 10px;border-radius:8px;background:var(--bg-secondary);transition:opacity .4s,background .3s}
+.fi-entra li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi-entra .no{opacity:.38}
+.fi-entra .si{background:var(--accent);color:var(--on-accent)}
+.fi-avisa li{align-self:flex-start;min-height:46px;max-width:100%;padding:8px 14px;border-radius:14px 14px 14px 4px;background:var(--text-main);color:#fff}
+.fi-avisa li img{filter:invert(1)}
+.fi-nota{margin-top:12px}
+@keyframes fi-entra{from{opacity:0;transform:translateY(14px)}}
+/* su portada: un radar */
+.radar{position:absolute;inset:0;margin:auto;width:auto;height:84%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle,transparent 0 32%,var(--border-color) 32.5% 33.5%,transparent 34% 65%,var(--border-color) 65.5% 66.5%,transparent 67%),var(--bg-card);box-shadow:inset 0 0 0 2px #cfcfd7}
+.radar__haz{position:absolute;inset:0;background:conic-gradient(transparent 0 70%,rgba(26,26,26,.28) 100%);animation:radar 4s linear infinite}
+.radar i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#b9b9c2;animation:radar-no 4s var(--a) linear infinite both}
+.radar .si{width:15px;height:15px;margin:-7.5px;background:var(--accent);animation-name:radar-si}
+@keyframes radar{to{transform:rotate(360deg)}}
+@keyframes radar-no{0%{opacity:0}4%{opacity:1}40%,100%{opacity:.15}}
+@keyframes radar-si{0%{opacity:0;box-shadow:0 0 0 0 rgba(255,164,92,.7)}4%{opacity:1}35%{box-shadow:0 0 0 20px rgba(255,164,92,0)}100%{opacity:.75;box-shadow:0 0 0 20px rgba(255,164,92,0)}}
+@media (prefers-reduced-motion:reduce){.radar *,.filtro li{animation:none}}

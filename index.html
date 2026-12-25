@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2512i">
+<link rel="stylesheet" href="estilo.css?v=2512j">
 </head>
 <body>
 
@@ -98,7 +98,7 @@
   <footer class="foot small"><span>Barcelona</span><span>© <span id="year"></span> Marc Balastegui</span></footer>
 </main>
 
-<script src="contacto.js?v=2512i"></script>
+<script src="contacto.js?v=2512j"></script>
 <script>
 /* ---------------- FOTOS ----------------
    Van en la carpeta "imagenes". Si una no existe, la web se ve bien igual:
@@ -125,8 +125,8 @@ const PROYECTOS = [
   { titulo:"Busy Business", repo:"busy-business", year:"2026", url:"busy-business.html", portada:"exodo",
     desc:"Un mod de Minecraft para que las aldeas estén vivas: vecinos que se necesitan, trabajan, votan y, si falta comida, se marchan. En desarrollo.",
     tags:["Java","NeoForge","Minecraft"] },
-  { titulo:"Gress", repo:"Gress", year:"2026", url:"#", foto:"imagenes/gress.jpg",
-    desc:"Un asistente personal que no espera a que le preguntes: avisa por su cuenta por Telegram. Corre las 24 horas en un servidor Linux.",
+  { titulo:"Gress", repo:"Gress", year:"2026", url:"gress.html", portada:"radar",
+    desc:"Un asistente personal que vigila por mí y solo avisa por Telegram de lo que importa. Funciona las 24 horas en un servidor Linux.",
     tags:["Python","Telegram","Rocky Linux"] },
   { titulo:"The Blue Head", year:"2026", url:"#", foto:"imagenes/the-blue-head.jpg",
     desc:"Un canal de vídeos cortos animados, en inglés, que explican el mundo. Los genera AnimaMed, un motor propio en Python.",
@@ -178,6 +178,7 @@ function proyecto(p){
   </${t}>`;
 }
 /* Portadas animadas de la lista de proyectos.
+   radar: barre y solo marca lo que importa
    exodo: la fila de vecinos que se marcha
    rack: servidores que se encienden por capas, de abajo arriba
    muro: portadas de discos (d), pelis (p) y series (s) que suben y bajan; -n en negro, -a en naranja, y su nota si la lleva */
@@ -189,6 +190,7 @@ const PORTADAS = {
     return `<span class="muro">${columnas.map((c, i) => `<span class="muro__col">${[...c, ...c].map((x, j) => ficha(x, i, j % 4)).join("")}</span>`).join("")}</span>`;
   },
   rack: () => `<span class="rack">${[3,2,1,0].map(i => `<span class="rack__u" style="--i:${i}"><i></i><i></i><i></i><b></b></span>`).join("")}</span>`,
+  radar: () => `<span class="radar"><span class="radar__haz"></span>${[[30,34],[66,24],[74,60],[40,72],[22,58],[58,44]].map(([x,y],i) => `<i class="${i === 2 || i === 3 ? "si" : ""}" style="left:${x}%;top:${y}%;--a:${((Math.atan2(y-50,x-50)*180/Math.PI+450)%360/360*4).toFixed(2)}s"></i>`).join("")}</span>`,
   exodo: () => `<svg class="exodo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><circle class="exodo__sol" cx="290" cy="150" r="62"/>
     <path class="exodo__lejos" d="M0 206L70 168 130 196 210 150 300 200 400 166V300H0z"/><path class="exodo__suelo" d="M0 226H400V300H0z"/>
     <g class="exodo__fila">${[0,1,2,3,4,5].map(i => `<g transform="translate(${-i*58} ${i === 2 || i === 4 ? 230 : 226}) scale(${i === 2 || i === 4 ? .68 : 1})"><g class="exodo__v" style="--i:${i}"><rect class="m" x="-25" y="-46" width="16" height="25" rx="5"/><path d="M-13 0L-10 -42Q0 -52 10 -42L13 0z"/><circle cy="-58" r="12"/></g></g>`).join("")}</g></svg>`
@@ -279,6 +281,6 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
 $("#year").textContent = new Date().getFullYear();
 rutear();
 </script>
-<script src="actividad.js?v=2512i"></script>
+<script src="actividad.js?v=2512j"></script>
 </body>
 </html>

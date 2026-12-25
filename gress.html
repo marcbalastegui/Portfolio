@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gress · Marc Balastegui</title>
+<meta name="description" content="Un asistente personal que solo avisa de lo que importa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2512j">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top__row"><a href="index.html#home">Marc Balastegui</a><span class="top__links"><a data-enlace="github" href="https://github.com/marcbalastegui" target="_blank" rel="noopener"><span class="icon icon-github" aria-hidden="true"></span>GitHub</a><a data-enlace="linkedin" target="_blank" rel="noopener" hidden><span class="icon icon-linkedin" aria-hidden="true"></span>LinkedIn</a></span></div>
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab" href="index.html#home"><span class="icon icon-home" aria-hidden="true"></span>Inicio</a>
+      <a class="tab" href="index.html#sobre"><span class="icon icon-user" aria-hidden="true"></span>Sobre mí</a>
+      <a class="tab" href="index.html#proyectos" aria-current="page"><span class="icon icon-layers" aria-hidden="true"></span>Proyectos</a>
+      <a class="tab" href="index.html#notas"><span class="icon icon-article" aria-hidden="true"></span>Notas</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero hero--anim">
+    <div>
+      <h1 class="logo">Gress</h1>
+      <p class="hero__lead">Un asistente personal que solo avisa de lo que importa.</p>
+      <div class="hero__btns">
+        <a class="btn" href="https://github.com/marcbalastegui/Gress" target="_blank" rel="noopener">Ver el código<span class="icon icon-flecha" aria-hidden="true"></span></a>
+      </div>
+      <div class="act" data-repo="Gress"></div>
+    </div>
+    <div class="red filtro" id="filtro">
+      <div class="fi-cab"><strong>Lo que llega</strong><span class="num fi-n">0</span></div>
+      <ul class="fi-entra" aria-hidden="true"></ul>
+      <div class="fi-cab fi-cab--si"><strong>Lo que te avisa Gress</strong><span class="num fi-si">0</span></div>
+      <ul class="fi-avisa" aria-hidden="true"></ul>
+      <div class="red-controles"><div role="group" aria-label="Qué vigila Gress"><button type="button" class="pill" data-fuente="ofertas" aria-pressed="true">Ofertas</button><button type="button" class="pill" data-fuente="correo" aria-pressed="true">Correo</button><button type="button" class="pill" data-fuente="calendario" aria-pressed="true">Calendario</button><button type="button" class="pill" data-fuente="servidor" aria-pressed="true">Servidor</button></div></div>
+      <p class="small fi-nota">Es un ejemplo. El calendario y el servidor ya funcionan; las ofertas y el correo están en camino.</p>
+    </div>
+  </div>
+
+  <div class="subtabs" role="tablist" aria-label="Apartados del proyecto">
+    <button type="button" class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true">Sobre el proyecto</button>
+    <button type="button" class="tab" role="tab" id="tab-cambios" aria-controls="panel-cambios" aria-selected="false" data-ruta="proximos">Próximos cambios</button>
+  </div>
+
+  <div role="tabpanel" id="panel-info" aria-labelledby="tab-info">
+  <section>
+    <p class="text">Empecé porque vi en redes sociales gente que tenía su propio asistente personal, así que quise montar el mío.</p>
+    <p class="text">Dejé de usarlo porque realmente no lo necesitaba tal como estaba montado. Ahora lo quiero convertir en varias cosas: un asistente que lee correos, un cazador de ofertas en plataformas como Wallapop... <strong>En resumen, usarlo para cosas que realmente necesito, no tenerlo porque sí, porque otros lo hacen.</strong></p>
+  </section>
+
+  <section>
+    <h2>Lo que ya sabe hacer</h2>
+    <ul class="averias">
+      <li><h3>Empezar el día</h3><p class="small">Cada mañana a las 7:30 manda un resumen por Telegram, y una hora antes de cada evento, un aviso.</p></li>
+      <li><h3>Apuntar cosas</h3><p class="small">Se le escribe con una frase normal y lo guarda en Google Calendar o como recordatorio.</p></li>
+      <li><h3>Cuidar de su servidor</h3><p class="small">Mira cada diez minutos el disco, la memoria y las copias. Solo avisa cuando algo cambia, para no repetirse.</p></li>
+      <li><h3>Seguir los vídeos</h3><p class="small">Mide cómo van los vídeos de mi canal y avisa si alguno despega.</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Encontrarle casa costó cientos de intentos</h2>
+    <p class="text">La idea era no pagar nada, con un servidor gratuito de Oracle. Nunca quedaba sitio, así que hice un programa que lo volvía a pedir una y otra vez, de día y de noche. Después de cientos de intentos seguía sin hueco, y acabé alquilando uno.</p>
+  </section>
+
+  <section>
+    <h2>Con qué está hecho</h2>
+    <ul class="tecno">
+      <li class="card"><img src="imagenes/logos/python.svg" alt="" width="28" height="28"><div><h3>Python</h3><p class="small">El lenguaje en el que está escrito todo Gress.</p></div></li>
+      <li class="card"><img src="imagenes/logos/telegram.svg" alt="" width="28" height="28"><div><h3>Telegram</h3><p class="small">Por donde habla. Solo responde a su dueño; al resto lo ignora.</p></div></li>
+      <li class="card"><img src="imagenes/logos/rockylinux.svg" alt="" width="28" height="28"><div><h3>Rocky Linux</h3><p class="small">El sistema del servidor alquilado, donde funciona las 24 horas.</p></div></li>
+      <li class="card"><img src="imagenes/logos/sqlite.svg" alt="" width="28" height="28"><div><h3>SQLite</h3><p class="small">Su memoria: los recordatorios y lo que ya ha avisado.</p></div></li>
+    </ul>
+  </section>
+  </div>
+
+  <div role="tabpanel" id="panel-cambios" aria-labelledby="tab-cambios" hidden>
+    <div class="planes">
+      <div class="plan"><h2>Lo próximo</h2><p class="small">Que me sirva cada día.</p>
+        <ul><li class="card"><h3>Cazador de ofertas</h3><p class="small">Buscar en Wallapop, leer los anuncios y avisar solo de los que valen la pena.</p></li><li class="card"><h3>Lector de correos</h3><p class="small">Que lea la bandeja de entrada y me diga qué necesita respuesta.</p></li></ul></div>
+      <div class="plan"><h2>Después</h2><p class="small">Cosas que hago a mano y podría hacer él.</p>
+        <ul><li class="card"><h3>Bajadas de precio</h3><p class="small">Vigilar tiendas y comparar con lo que cuesta de segunda mano.</p></li><li class="card"><h3>El camino a casa</h3><p class="small">Combinar en directo el bus y las bicis disponibles.</p></li><li class="card"><h3>Vigilar Sistema Marc</h3><p class="small">Que también cuide de los servidores de casa.</p></li></ul></div>
+      <div class="plan"><h2>Ideas</h2><p class="small">Me gustan, pero aún no hay fecha.</p>
+        <ul><li class="card"><h3>Conciertos</h3><p class="small">Avisar cuando un artista que sigo anuncie gira en Europa.</p></li><li class="card"><h3>Una IA propia</h3><p class="small">Un modelo pequeño funcionando en el mismo servidor.</p></li></ul></div>
+    </div>
+    <p class="small plan-fecha">Actualizado el 25 de diciembre de 2026.</p>
+  </div>
+
+  <footer class="foot small"><a href="index.html#proyectos">Volver a proyectos</a><span>© <span id="year"></span> Marc Balastegui</span></footer>
+</main>
+
+<script src="contacto.js?v=2512j"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="proyecto.js?v=2512j"></script>
+<script src="filtro.js?v=2512j"></script>
+<script src="actividad.js?v=2512j"></script>
+</body>
+</html>
