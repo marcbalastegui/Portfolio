@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2512g">
+<link rel="stylesheet" href="estilo.css?v=2512h">
 </head>
 <body>
 
@@ -98,7 +98,7 @@
   <footer class="foot small"><span>Barcelona</span><span>© <span id="year"></span> Marc Balastegui</span></footer>
 </main>
 
-<script src="contacto.js?v=2512g"></script>
+<script src="contacto.js?v=2512h"></script>
 <script>
 /* ---------------- FOTOS ----------------
    Van en la carpeta "imagenes". Si una no existe, la web se ve bien igual:
@@ -117,8 +117,8 @@ const PROYECTOS = [
   { titulo:"Sistema Marc", year:"2026", url:"sistema-marc.html", portada:"rack",
     desc:"Una empresa entera simulada en el PC de casa, con su firewall, sus redes separadas y su Active Directory. Encima irán apps reales y un sistema operativo \"falso\" desde el que se abren.",
     tags:["Proxmox","OPNsense","Active Directory"] },
-  { titulo:"Busy Business", year:"2026", url:"#", foto:"imagenes/busy-business.jpg",
-    desc:"Un mod de Minecraft para montar tu propia empresa. Los clientes son los aldeanos, y las aldeas tienen banco, ayuntamiento y vida propia. En desarrollo.",
+  { titulo:"Busy Business", year:"2026", url:"busy-business.html", portada:"exodo",
+    desc:"Un mod de Minecraft para que las aldeas estén vivas: vecinos que se necesitan, trabajan, votan y, si falta comida, se marchan. En desarrollo.",
     tags:["Java","NeoForge","Minecraft"] },
   { titulo:"Gress", year:"2026", url:"#", foto:"imagenes/gress.jpg",
     desc:"Un asistente personal que no espera a que le preguntes: avisa por su cuenta por Telegram. Corre las 24 horas en un servidor Linux.",
@@ -172,6 +172,7 @@ function proyecto(p){
   </${t}>`;
 }
 /* Portadas animadas de la lista de proyectos.
+   exodo: la fila de vecinos que se marcha
    rack: servidores que se encienden por capas, de abajo arriba
    muro: portadas de discos (d), pelis (p) y series (s) que suben y bajan; -n en negro, -a en naranja, y su nota si la lleva */
 const PORTADAS = {
@@ -181,7 +182,10 @@ const PORTADAS = {
       return `<i class="${tipo.split("-").join(" ")}">${nota ? `<b style="--r:${(i * 1.3 + j * .7) % 4}s">${nota}</b>` : ""}</i>`; };
     return `<span class="muro">${columnas.map((c, i) => `<span class="muro__col">${[...c, ...c].map((x, j) => ficha(x, i, j % 4)).join("")}</span>`).join("")}</span>`;
   },
-  rack: () => `<span class="rack">${[3,2,1,0].map(i => `<span class="rack__u" style="--i:${i}"><i></i><i></i><i></i><b></b></span>`).join("")}</span>`
+  rack: () => `<span class="rack">${[3,2,1,0].map(i => `<span class="rack__u" style="--i:${i}"><i></i><i></i><i></i><b></b></span>`).join("")}</span>`,
+  exodo: () => `<svg class="exodo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><circle class="exodo__sol" cx="290" cy="150" r="62"/>
+    <path class="exodo__lejos" d="M0 206L70 168 130 196 210 150 300 200 400 166V300H0z"/><path class="exodo__suelo" d="M0 226H400V300H0z"/>
+    <g class="exodo__fila">${[0,1,2,3,4,5].map(i => `<g transform="translate(${-i*58} ${i === 2 || i === 4 ? 230 : 226}) scale(${i === 2 || i === 4 ? .68 : 1})"><g class="exodo__v" style="--i:${i}"><rect class="m" x="-25" y="-46" width="16" height="25" rx="5"/><path d="M-13 0L-10 -42Q0 -52 10 -42L13 0z"/><circle cy="-58" r="12"/></g></g>`).join("")}</g></svg>`
 };
 /* Acceso directo del inicio: va a la página del proyecto o, si aún no tiene, a su ficha en Proyectos */
 const slug = t => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-");

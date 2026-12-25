@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busy Business · Marc Balastegui</title>
+<meta name="description" content="Un mod de Minecraft para que las aldeas estén vivas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@600;700;800;900&family=Tinos:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2512h">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top__row"><a href="index.html#home">Marc Balastegui</a><span class="top__links"><a data-enlace="github" href="https://github.com/marcbalastegui" target="_blank" rel="noopener"><span class="icon icon-github" aria-hidden="true"></span>GitHub</a><a data-enlace="linkedin" target="_blank" rel="noopener" hidden><span class="icon icon-linkedin" aria-hidden="true"></span>LinkedIn</a></span></div>
+    <nav class="tabs" aria-label="Secciones">
+      <a class="tab" href="index.html#home"><span class="icon icon-home" aria-hidden="true"></span>Inicio</a>
+      <a class="tab" href="index.html#sobre"><span class="icon icon-user" aria-hidden="true"></span>Sobre mí</a>
+      <a class="tab" href="index.html#proyectos" aria-current="page"><span class="icon icon-layers" aria-hidden="true"></span>Proyectos</a>
+      <a class="tab" href="index.html#notas"><span class="icon icon-article" aria-hidden="true"></span>Notas</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero hero--anim hero--ancha">
+    <div>
+      <h1 class="logo logo--dos">Busy Business</h1>
+      <p class="hero__lead">Un mod de Minecraft para que las aldeas estén vivas.</p>
+      <div class="hero__btns">
+        <a class="btn" href="https://github.com/marcbalastegui/busy-business" target="_blank" rel="noopener">Ver el código<span class="icon icon-flecha" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="red aldea" id="aldea" data-aldea="siempre">
+      <svg viewBox="0 0 660 420" role="img" aria-label="Una aldea vista desde arriba: campo, molino, panadería, casas, mercado, fogata y taberna">
+        <path class="calle" d="M20 152H640M250 152V384M430 152V330M20 384H660"/>
+        <g class="ed campo"><rect x="24" y="24" width="142" height="88" rx="12"/><text x="95" y="58">Campo</text></g><path class="surco" d="M40 78V104"/><path class="surco" d="M54 78V104"/><path class="surco" d="M68 78V104"/><path class="surco" d="M82 78V104"/><path class="surco" d="M96 78V104"/><path class="surco" d="M110 78V104"/><path class="surco" d="M124 78V104"/><path class="surco" d="M138 78V104"/><path class="surco" d="M152 78V104"/>
+        <g class="ed molino"><rect x="208" y="24" width="114" height="88" rx="12"/><text x="265.0" y="75.0">Molino</text></g><g class="ed pan"><rect x="352" y="24" width="132" height="88" rx="12"/><text x="418" y="76">Panadería</text></g><g class="ed casas"><rect x="520" y="24" width="120" height="88" rx="12"/><text x="580.0" y="75.0">Casas</text></g>
+        <g class="ed mercado"><rect x="40" y="194" width="176" height="78" rx="12"/><path class="toldo" d="M40 206a12 12 0 0 1 12-12H204a12 12 0 0 1 12 12V218H40z"/><text x="102" y="252">Mercado</text></g>
+        <g class="ed taberna"><rect x="478" y="190" width="150" height="78" rx="12"/><text x="553.0" y="236.0">Taberna</text></g>
+        <g class="fuego"><circle cx="350" cy="236" r="15"/><path d="M350 225c7 7 8 11 6 15a7 7 0 0 1-12 0c-2-4 1-6 6-15z"/></g>
+        <g class="vecinos"></g>
+      </svg>
+      <p class="red-texto"></p>
+      <div class="red-controles"><div role="group" aria-label="Cómo es la aldea"><button type="button" class="pill" data-modo="siempre">Como siempre</button><button type="button" class="pill" data-modo="mod">Con el mod</button><button type="button" class="pill" data-modo="sin">Sin granjero</button></div></div>
+    </div>
+  </div>
+
+  <div class="subtabs" role="tablist" aria-label="Apartados del proyecto">
+    <button type="button" class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="true">Sobre el proyecto</button>
+    <button type="button" class="tab" role="tab" id="tab-cambios" aria-controls="panel-cambios" aria-selected="false" data-ruta="proximos">Próximos cambios</button>
+  </div>
+
+  <div role="tabpanel" id="panel-info" aria-labelledby="tab-info">
+  <section>
+    <p class="text">Siempre he sentido que las aldeas en Minecraft, a pesar de las actualizaciones que han ido recibiendo, están muertas: los aldeanos no tienen propósito, no dependen de otros aldeanos, no son comunidades. Son residentes independientes que solo sirven al usuario.</p>
+    <p class="text">Quise cambiar eso. <strong>Quería que los aldeanos no fueran solo esclavos para el jugador, sino entidades útiles, con propósito, vida y cosas que hacer.</strong></p>
+    <p class="lema" lang="en"><span>Villages that feel</span> like communities.</p>
+  </section>
+
+  <section>
+    <h2>Qué hace que una aldea esté viva</h2>
+    <ul class="averias">
+      <li><h3>Se necesitan unos a otros</h3><p class="small">Cada oficio trabaja a la vista, lleva sus sacos al mercado y compra lo que le falta a los demás.</p></li>
+      <li><h3>Pasan hambre</h3><p class="small">Si no comen, trabajan peor, enferman y acaban marchándose. Una aldea entera puede apagarse.</p></li>
+      <li><h3>Tienen nombre y familia</h3><p class="small">Se emparejan, tienen hijos, envejecen y descansan en el cementerio de su aldea.</p></li>
+      <li><h3>Se gobiernan</h3><p class="small">Hay elecciones, un alcalde con sus leyes, golems que hacen de policía y un calabozo.</p></li>
+      <li><h3>También se divierten</h3><p class="small">Se juntan en la fogata cada noche y en la taberna hay juglar, dados y pulsos.</p></li>
+      <li><h3>Tú eres un vecino más</h3><p class="small">Puedes abrir tu tienda, pedir un préstamo, contratar gente o llegar a alcalde. La aldea sigue sin ti.</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Lo más difícil ha sido probarlo todo</h2>
+    <p class="text">Probar el código que daba la IA, encontrar dónde fallaba y solucionarlo. Había errores que ni al quinto intento se arreglaban.</p>
+  </section>
+
+  <section>
+    <h2>De lo que estoy más orgulloso: el éxodo</h2>
+    <p class="text">Cuando una aldea se queda sin comida, las familias hacen la mochila y se van andando, en fila, hacia otra que tenga comida y camas.</p>
+  </section>
+
+  <section>
+    <h2>Cómo uso la IA</h2>
+    <p class="text">El código del mod lo hace la IA. Las ideas son mías. Las texturas y los modelos de ahora también son de la IA, pero en el futuro los haré yo.</p>
+  </section>
+
+  <section>
+    <h2>Con qué está hecho</h2>
+    <ul class="tecno">
+      <li class="card"><img src="imagenes/logos/neoforge.svg" alt="" width="28" height="28"><div><h3>NeoForge</h3><p class="small">Lo que permite añadir cosas nuevas a Minecraft sin tocar el juego original.</p><details class="porque"><summary>¿Por qué?</summary><p class="small">Empecé en la versión 1.21.1 porque desde ahí será más fácil pasar a las nuevas.</p></details></div></li>
+      <li class="card"><img src="imagenes/logos/openjdk.svg" alt="" width="28" height="28"><div><h3>Java</h3><p class="small">El lenguaje de Minecraft. La economía de la aldea va aparte del juego, con su propio simulador.</p></div></li>
+    </ul>
+    <p class="small plan-fecha">Proyecto de un aficionado, en desarrollo. No es un producto oficial de Minecraft ni está asociado con Mojang o Microsoft.</p>
+  </section>
+  </div>
+
+  <div role="tabpanel" id="panel-cambios" aria-labelledby="tab-cambios" hidden>
+    <div class="planes">
+      <div class="plan"><h2>Lo próximo</h2><p class="small">Que la aldea se sienta viva de verdad.</p>
+        <ul><li class="card"><h3>Probar lo último</h3><p class="small">Los gestos, los sonidos, la taberna y el cura ya están hechos, pero faltan pruebas en el juego.</p></li><li class="card"><h3>Viajeros</h3><p class="small">Gente de paso que llega a la aldea y sigue su camino.</p></li><li class="card"><h3>Aldeas en más biomas</h3><p class="small">Las nuevas aldeas solo salen en las llanuras.</p></li></ul></div>
+      <div class="plan"><h2>Después</h2><p class="small">Antes de publicarlo.</p>
+        <ul><li class="card"><h3>Texturas y modelos propios</h3><p class="small">Sustituir los de la IA por los míos.</p></li><li class="card"><h3>Versiones nuevas</h3><p class="small">Llevarlo a los Minecraft más recientes.</p></li></ul></div>
+      <div class="plan"><h2>Ideas</h2><p class="small">Me gustan, pero aún no hay fecha.</p>
+        <ul><li class="card"><h3>Jugar con amigos</h3><p class="small">De momento está pensado para una sola persona.</p></li><li class="card"><h3>Otros cargadores de mods</h3><p class="small">Para que lo pueda usar más gente.</p></li></ul></div>
+    </div>
+    <p class="small plan-fecha">Actualizado el 25 de diciembre de 2026.</p>
+  </div>
+
+  <footer class="foot small"><a href="index.html#proyectos">Volver a proyectos</a><span>© <span id="year"></span> Marc Balastegui</span></footer>
+</main>
+
+<script src="contacto.js?v=2512h"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="proyecto.js?v=2512h"></script>
+<script src="aldea.js?v=2512h"></script>
+</body>
+</html>

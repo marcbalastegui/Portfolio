@@ -387,3 +387,35 @@ section > h2{margin-bottom:16px}
 @keyframes rack-on{0%,4%{transform:scaleX(0);transform-origin:left}9%,58%{transform:scaleX(1);transform-origin:left}62%,100%{transform:scaleX(1);transform-origin:left;opacity:0}58.01%{opacity:1}}
 @keyframes rack-led{0%,8%{opacity:0}10%,58%{opacity:1}62%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.rack *,.rack *::before{animation:none!important}}
+
+/* Busy Business: la aldea en miniatura */
+@media (min-width:861px){.hero--ancha{grid-template-columns:minmax(0,1fr) minmax(0,580px)}}
+.aldea text{font-size:21px}
+.aldea rect{stroke-width:2.5}
+.calle{fill:none;stroke:var(--bg-secondary);stroke-width:22;stroke-linecap:round}
+.surco{stroke:#d3d3da;stroke-width:4;stroke-linecap:round}
+.aldea .toldo{fill:var(--accent);stroke:var(--accent);stroke-width:2.5}
+.fuego circle{fill:none;stroke:var(--border-color);stroke-width:4;stroke-dasharray:5 5}
+.fuego path{fill:var(--accent);transform-box:fill-box;transform-origin:bottom;animation:fuego .7s ease-in-out infinite alternate}
+@keyframes fuego{from{transform:scale(.85,.8)}to{transform:scale(1,1.12)}}
+.ed{transition:opacity .5s}
+.vecinos path,.vecinos circle{fill:var(--text-main);stroke:var(--bg-card);stroke-width:2}
+.vecinos .granjero path,.vecinos .granjero circle{fill:#7a7a83}
+.aldea .vecinos rect{fill:var(--accent);stroke:var(--bg-card);stroke-width:1.5;opacity:0;transition:opacity .2s}
+.aldea [data-lleva="1"] .lleva,.aldea [data-lleva="2"] .mochila{opacity:1}
+[data-aldea="siempre"] .toldo,[data-aldea="sin"] .toldo{fill:var(--border-color);stroke:var(--border-color)}
+[data-aldea="siempre"] .fuego path{fill:var(--border-color);animation:none}
+[data-aldea="sin"] :is(.campo,.molino,.surco),[data-aldea="sin"]:not([data-paso="0"]) .pan,[data-aldea="sin"]:is([data-paso="2"],[data-paso="3"]) .mercado,[data-aldea="sin"][data-paso="3"] :is(.taberna,.casas){opacity:.35}
+[data-aldea="sin"][data-paso="3"] .fuego path{opacity:0}
+/* su portada en la lista: el éxodo */
+.exodo{position:absolute;inset:0;width:100%;height:100%}
+.exodo__sol{fill:var(--accent)}
+.exodo__lejos{fill:#dcdce3}.exodo__suelo{fill:#cfcfd7}
+.exodo__v path,.exodo__v circle{fill:var(--text-main)}
+.exodo__v .m{fill:#7a7a83}
+.exodo__fila{animation:exodo 15s linear infinite}
+.exodo__v{animation:exodo-paso .42s calc(var(--i)*.13s) ease-in-out infinite alternate}
+@keyframes exodo{from{transform:translateX(-30px)}to{transform:translateX(730px)}}
+@keyframes exodo-paso{from{transform:rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.fuego path,.exodo__v,.exodo__fila{animation:none}.exodo__fila{transform:translateX(330px)}}
+@media (max-width:640px){.aldea text{font-size:25px}}
